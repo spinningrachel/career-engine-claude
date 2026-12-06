@@ -348,6 +348,21 @@
       ]
     },
     {
+      "id": "term-cv-tools",
+      "_comment": "2026-12-06, issue #26: the user's ## TOOLS preference. Writer rule, writer read, gate enforcement, self-check, setup and config must all name it.",
+      "term": "cv_tools",
+      "files": [
+        "references/pipeline-preferences.json",
+        "skills/writer-craft/cv.md",
+        "agents/cv-writer.md",
+        "skills/gatekeeper-checks/cv-gates.md",
+        "agents/gatekeeper.md",
+        "references/cv-self-check.md",
+        "skills/career-engine-setup/SKILL.md",
+        "CLAUDE.md"
+      ]
+    },
+    {
       "id": "term-prioritization-outcome-table",
       "_comment": "2026-10-14, per the user (\"This is supposed to be a simple automated process that needs no human input.\"): a real Prioritization run wrote nothing and ended with three questions (a Fifth label held instead of written as 6; closed/non-listing roles offered for reclassification; LinkedIn-blocked roles offered a paste-the-JD path). The agent's Prioritization outcome table gives every fetch outcome one write and one summary line; the skill, the Stop hook prompt, and the CLAUDE.md contract row cite it by that name. A rename in one place silently disconnects the hook's reason text from the doctrine it enforces.",
       "term": "Prioritization outcome table",
