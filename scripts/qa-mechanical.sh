@@ -364,9 +364,21 @@ expect_ge "21s" "skills/career-coach/coach-output.md" "3–4 bullets, most impor
 expect_ge "21s" "skills/gatekeeper-checks/cv-gates.md" "CV-TOTAL-WORDCOUNT" 1
 expect_ge "21s" "skills/gatekeeper-checks/cv-gates.md" "890" 1
 expect_ge "21s" "skills/writer-craft/cv.md" "Whole CV ≤ 890 words" 1
-expect_ge "21s" "skills/letter-core/SKILL.md" "the measure is woven into the argument, never its own paragraph" 1
-expect_ge "21s" "skills/gatekeeper-checks/letter-gates.md" "Success measure (senior roles only" 1
-expect_ge "21s" "skills/gatekeeper-checks/coach-gates.md" "MEASURE:" 1
+expect_ge "21s" "skills/letter-core/SKILL.md" "Measurement — a thread through the argument, in the right posture" 1
+expect_ge "21s" "skills/gatekeeper-checks/letter-gates.md" "Success measure (every role" 1
+expect_ge "21s" "skills/gatekeeper-checks/coach-gates.md" "MEASURE(<posture>):" 1
+# 2026-12-10 letter-purpose fix (per the user): purposes, idea-not-employer, CV-can't-say test, posture
+expect_ge "21s" "skills/letter-core/SKILL.md" "What the letter is for" 1
+expect_ge "21s" "agents/career-coach.md" "Outline by idea, not employer" 1
+expect_ge "21s" "agents/career-coach.md" "SERVES:" 2
+expect_ge "21s" "skills/gatekeeper-checks/coach-gates.md" "FAIL — employer-organized outline" 1
+expect_ge "21s" "skills/gatekeeper-checks/letter-gates.md" "Letter-purpose and anchor checks" 1
+expect_ge "21s" "skills/gatekeeper-checks/letter-gates.md" "what the CV can't say" 1
+expect_ge "21s" "skills/gatekeeper-checks/scripts/pregate-lint.py" "LETTER-AT-OPENING" 2
+expect_ge "21s" "skills/gatekeeper-checks/scripts/pregate-lint.py" "LETTER-MEASURE-POSTURE" 2
+expect_ge "21s" "references/pipeline-preferences.json" "measurement_posture" 1
+expect_eq0 "21s" "skills/gatekeeper-checks/letter-gates.md" "Outline-required evidence (2026-10-21"
+expect_eq0 "21s" "skills/letter-core/SKILL.md" "I'd expect to be judged on whether pilots"
 expect_ge "21s" "skills/career-coach/coach-analysis.md" "Derive them from the company's stage and motion" 1
 # 2026-07-24: the coach's Opener line is a verbatim bank-variant copy/paste (per the user's direct instruction)
 expect_ge "21s" "agents/career-coach.md" "COPY/PASTE selection, never composition" 1
@@ -1070,6 +1082,11 @@ if python3 "$PREGATE_SCRIPT" --selftest >/dev/null 2>&1; then
   report "66" 1 ""
 else
   report "66" 0 "python3 pregate-lint.py --selftest failed"
+fi
+# 2026-12-10 letter regression case (repo-only: test-* files are excluded from the build)
+if [ -f "$TARGET/scripts/test-letter-regression.sh" ]; then
+  if bash "$TARGET/scripts/test-letter-regression.sh" "$TARGET" >/dev/null 2>&1; then report "66" 1 ""
+  else report "66" 0 "scripts/test-letter-regression.sh failed"; fi
 fi
 
 # ================================================================

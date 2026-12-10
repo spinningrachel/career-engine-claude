@@ -39,6 +39,8 @@
   "local_job_sites": [],
   "role_matching": "capabilities",
   "role_matching_description": "OPTIONAL. How roles are matched to you. 'capabilities' (default when absent) = responsibility coverage against your capability profile and background, titles only a nudge — sourcing, Prioritization and the coach all score what a role asks you to do. 'titles' = rigid, official-titles-only: Prioritization uses the title-based read, sourcing keeps the title rubric, and the CV plan defaults to Keep (your recorded titles).",
+  "measurement_posture": "",
+  "measurement_posture_description": "OPTIONAL. How your cover letters talk about success. 'measure' = you name what you would measure and how you would decide with it (the default for Director, Head, VP, Chief and GM roles, or Strategy = Strategic). 'measured' = you name how the seat will be judged (the default for every other role). Leave empty to use the seniority default per role.",
   "scope_preferences": {
     "want": [],
     "avoid": [],

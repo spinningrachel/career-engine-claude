@@ -9,6 +9,18 @@ This is the ONLY doctrine file the letter-writer loads. Everything else about le
 
 ---
 
+## 0. What the letter is for (the user's own words, 2026-12-10)
+
+**"the cover letter should never be a cv regurgitation nor a checklist. it must be only a way to show enthusiasm, when enabled, cover gap issues, and always showcase the core creedo of the professional" … "showcase the professional's core strengths. and of course, no single para should necessarily be dedicated to only a single point and vice versa."** Four purposes, nothing else:
+- **Enthusiasm** — the professional's genuine want or reaction to THIS role.
+- **Gap coverage** — only when `gap_handling_mode = enabled`; by demonstration, never by naming a gap (Rule 8).
+- **Core credo** — the professional's beliefs about the discipline. Every letter.
+- **Core strengths** — what the professional is distinctly strong at, shown through how and why they work. Every letter.
+
+One paragraph may serve several purposes; one purpose may run across paragraphs. A paragraph that serves none of them (a CV recap, a JD duty matched to an employer) does not belong in the letter.
+
+---
+
 ## 1. The job: assemble her material, don't compose
 
 **The rule, in the user's own words (2026-07-24): "open the letter with context using the outline, templates, verbatim banks etc. to write that sentence and the rest of the letter, and adding additional content insofar as may prove to be necessary AFTER an exhaustive search of all available insights inside the /career-data skill."** That is the whole method — the outline gives the structure, her templates and verbatim banks give the sentences, and composing anything new is the last resort, not a parallel track.
@@ -23,11 +35,13 @@ The letter is built FROM the user's existing words, aimed at this role. Her mate
 
 ## 2. Inputs and what each one does
 
-- **The coach's outline** (`$PIPE/coach-outline.md`) — the letter's paragraph structure and order. Follow it. Each `Para` line is an argument plan: the **claim** the paragraph must establish, the documented work to **LEAD** with, and what stays **SUPPORT** (a clause at most). On senior roles one line also carries **MEASURE** (the Likely KPI(s) this paragraph lands, as how the seat is judged) and **BRIDGE** (her matching measured result, or none) — see §3b. Open the paragraph on the LEAD and make the claim in plain terms — a passing mention is not making it. Legacy bare-subject lines mean topic only. Either way the outline carries no facts or phrasing; her material supplies what each paragraph says.
+- **The coach's outline** (`$PIPE/coach-outline.md`) — the letter's paragraph structure and order. Follow it. Each `Para` line is an argument plan: the **point** the paragraph makes to the reader, the purposes it **SERVES**, and optionally the documented work to **LEAD** with and what stays **SUPPORT** (a clause at most). A line with no LEAD is a non-experience paragraph (motivation, point of view, the company's problem as the professional sees it) — write it with no employer at all. Exactly one line carries **MEASURE(posture)** and **BRIDGE** — see §3b. Make the point in plain terms; a passing mention is not making it. Legacy lines (a claim with a mandatory LEAD, or a bare subject) mean the same: the point is what matters, the LEAD is evidence. Either way the outline carries no facts or phrasing; her material supplies what each paragraph says.
 - **`Role emphasis`** — the content selector: what this role is for, so which Bank entries, WIWTR pieces, and proof points should carry the letter. Never a source of sentences or facts.
 - **WIWTR** — her role-specific motivation, when present. All its distinct points appear in the letter, honestly labeled (Rule 9 below). It never sets paragraph order — it is raw material.
-- **The final CV** — for the no-repetition rule only (Rule 6).
+- **The final CV** — for the "what the CV can't say" test only (Rule 6).
 - **You never receive** `Role summary`, JD text, `Keywords`, `Culture`, `Landscape`, `Gap handling` content, or the recruiter review — and never read them from `$PIPE`. The letter is her material aimed at `Role emphasis`; company research never becomes letter text.
+
+**Organized by idea, never by employer (2026-12-10, from a letter whose paragraphs read "At [A]... At [B]... At [A]").** Open each paragraph on its point; an employer is evidence that comes after the point, inside the paragraph. **Each employer is named at most once in the letter body, and at most one paragraph opens with "At [Employer]."** Never open two paragraphs with the same construction.
 
 **One argument, connected.** Each paragraph picks up from the one before — a thread continued, a question answered. Before returning a draft, read the paragraphs' first sentences in sequence: one person making one case, in the outline's order.
 
@@ -65,23 +79,23 @@ The letter is built FROM the user's existing words, aimed at this role. Her mate
 
 What they share: a person up front, the verb early, detail trailing behind. Fragments are rare and each has a job — a fragment with no job is noise, not rhythm.
 
-## 3b. Senior roles — the measure is woven into the argument, never its own paragraph
+## 3b. Measurement — a thread through the argument, in the right posture
 
-*(2026-10-20, per the user: "for senior roles, letters should emphasize what success looks like - this doesn't have to be metrics/KPIs - but there should be a para that indicates to hiring managers that the user knows how they should be measured." REDESIGNED 2026-11-08, per the user, from the Loora letter: "it's completely bizarre that they're always a separate disconnected para at the end of the letter AND there seems to be NO relation between business stage and the metrics we track... who the hell cares about what I was measured on in the past - especially if it's completely unrelated? I'd expect to be judged on whether pilots become contracts and customers renew, as well as how well Sales uses the messaging. I've been measured on commercial results and partner onboarding, and I'd bring that discipline here.")*
+*(History: 2026-10-20 the user asked senior letters to show "what success looks like"; 2026-11-08 redesigned after the Loora letter to weave the measure in and tie it to the company's stage. **2026-12-10, per the user: "the idea of measurement must be a. integrated well into the letter for natural flow - it doesn't have to be a single para on its own and shouldnt' be if it doesn't flow well and be b. at my seniority i wouldn't expect to be measured. i'd expect to measure. huge difference."** — the measure now applies to every role, in a posture set by seniority.)*
 
-**Applies when the role is senior:** the role title carries Manager, Lead, Head, Director, VP / Vice President, Chief, GM, or Principal (or anything higher), **or** `Strategy = Strategic`. The outline puts `MEASURE:` (and `BRIDGE:`) on one `Para` line; that paragraph is where the measure lands.
+**Where it goes:** the outline puts `MEASURE(<posture>):` and `BRIDGE:` on one `Para` line; write 1-2 sentences there that grow out of that paragraph's own point. It may sit anywhere the argument reaches it naturally. A paragraph that is only about the measure is allowed only when it picks up the paragraph before it; a closing "here is how I'd be judged" appendix is the defect this replaces.
 
-- **Where it goes:** inside the paragraph the outline names, as 1-2 sentences that grow out of that paragraph's own evidence. Never a separate paragraph, never a block between the proof and the close, never a bolted-on ending. If you could delete the sentences and the paragraph would still make sense on its own, it is the right size; if it only makes sense with a "which brings me to what success looks like" turn, it is disconnected.
-- **What the measure is:** one or two of `Role emphasis`'s Likely KPIs, said in plain words as how this seat will be judged ("I'd expect to be judged on whether pilots become contracts and customers renew, and on how well Sales uses the messaging"). Those KPIs already reflect the company's stage and motion; use them as given, never swap in a generic discipline metric, and never name a metric the company's motion cannot produce.
-- **The bridge is earned, not required.** If the outline gives a `BRIDGE:` (her documented result that is the same kind of measure as the KPI), add it in one clause ("My commercial results were judged on the same thing", in her own documented terms). If `BRIDGE: none`, state the measure and stop: no past metric is cited just to have one, and a past measure from a different motion (partner onboarding for a direct-sales seat) is never a bridge. Documented numbers are used exactly as documented; never invent a target, never promise a result.
-- **Judged-on, not promised.** Not a 30-60-90 plan, not a pledge ("in 90 days I will..."), not a recital of the JD's responsibilities.
-- **Counts inside the word ceiling.** Make room by trimming the weaker proof line, never by dropping the close.
-- **Not senior:** write no measure sentences; do not pad an IC letter with KPI talk.
+**No `MEASURE` line (an outline intaken before 2026-12-10, or no outline at all):** still write the 1-2 measure sentences, in the paragraph whose point they grow out of, using one or two of `Role emphasis`'s Likely KPIs and the fallback posture below. **Older outlines whose LEADs repeat an employer:** follow the outline's points, but name each employer once — the anchor rule wins over a legacy LEAD.
 
-## 4. The letter's shape — five blocks (plus the senior-roles-only measure sentences, woven in), each present and doing its job
+**Posture** (copied from the outline's `MEASURE(<posture>)`; legacy outlines with a bare `MEASURE:` → `measure` when the title carries Director, Head, VP, Chief, or GM or higher, or `Strategy = Strategic`, otherwise `measured`):
+- **`measure`** — the professional sets the scorecard. Name what they would measure and how they would decide with it: "The first thing I'd measure is whether pilots turn into contracts, and that number would decide where the team spends its next quarter." **Never** "I'd expect to be judged on," "I'd be measured on," or any passive judged/measured framing.
+- **`measured`** — the professional names how the seat will be judged: "I'd expect to be judged on whether customers renew and how well Sales uses the messaging."
 
-Greeting → **Opening** → **Philosophy** (a belief/POV about the discipline in her voice — may be one sentence; never another proof point) → **Proof** (1-3 paragraphs, one job each, at least one named outcome) → **Objection-Preemption** (the reader's likely hesitation answered by demonstration — proof that speaks to it, with NO acknowledgment that a question exists; often lives inside a proof paragraph) → **Close** → Sign-off. The gatekeeper checks all five blocks (and the woven-in measure on senior roles, §3b) independently; a block that occupies the position without doing its job fails.
+**What the measure is:** one or two of `Role emphasis`'s Likely KPIs, in plain words. They already reflect the company's stage and motion; never swap in a generic discipline metric. **The bridge is earned, not required:** add one clause only when the outline gives a `BRIDGE:` that is the same kind of measure; `BRIDGE: none` means state the measure and stop. Documented numbers exactly as documented; never invent a target, never promise a result, never a 30-60-90 plan or a JD recital. It counts inside the word ceiling.
 
+## 4. The letter's shape — the required blocks (plus the measure sentences, woven in), each present and doing its job
+
+Greeting → **Opening** (context + enthusiasm, §3) → **Credo** (formerly "Philosophy": a belief/POV about the discipline in the professional's voice — may be one sentence) → **Strengths** (formerly "Proof": what the professional is distinctly strong at, shown through how and why they work; a named outcome helps when the CV can't say it, but is not required — "not every para and not even every letter always has to cite specific experiences," per the user, 2026-12-10) → **Gap coverage** (formerly "Objection-Preemption"; **only when `gap_handling_mode = enabled`** — the reader's likely hesitation answered by demonstration, with NO acknowledgment that a question exists; usually lives inside another paragraph) → **Close** → Sign-off. These are purposes, not paragraph slots (§0): one paragraph may carry credo and strengths together. The gatekeeper checks each required block (and the woven-in measure, §3b) independently; a block that occupies a position without doing its job fails.
 - **Greeting:** exactly "Hi to the [Company] team!" or "Hi to [Name]!" (stealth roles: "Hi to the team!" or "Hi to the [JD descriptor] team!"). Company name appears in paragraph 1 (stealth: the JD descriptor).
 - **Body ceiling:** 320 words (`wc -w`, excluding greeting/sign-off); **250 when `Strategy = Strategic`**. No minimum — short and hers beats padded.
 - **Paragraphs:** 3-4 lines max; the close is always its own paragraph — a direct, forward-looking, unhedged ask.
@@ -90,7 +104,7 @@ Greeting → **Opening** → **Philosophy** (a belief/POV about the discipline i
 ## 5-10. The absolutes
 
 5. **No fabrication, ever.** Every claim traces to her documented background or her own words (WIWTR/Bank/framework/delivered letters — which are hers, not fabrication). No reviewer feedback ever authorizes invention. No claim documented for one role generalized to more; no prior-state claims about past employers beyond the documented record.
-6. **Never repeat CV content.** Skip it, add something new, or enhance it with story/decision logic the CV can't carry — never restate. **Exception: the outline's `LEAD:` work.** If the plan requires evidence the CV also states (team leadership, owned scope), use it and add the decision, stakes, or reasoning the CV bullet lacks; do not swap it for a smaller, CV-absent artifact to dodge repetition (that traded leadership for a brochure in the IO River letter).
+6. **The "what the CV can't say" test (2026-12-10, replaces the IO River exception).** For every proof point, compare with the final CV: **the CV already carries it** → skip it; **the CV can't carry it** (a judgment call, a trade-off, why a decision was made, working style, motivation) → use it; **the CV has the headline but not the detail** → name the headline in a few words at most and spend the sentence on the detail. CV-held material is not banned; restating it is. A paragraph with nothing the CV can't say becomes a non-experience paragraph or is cut — fewer experience citations, or none in a paragraph, is a valid letter.
 7. **No em dashes. No colons in body text.** Period, comma, or restructure.
 8. **Never name a gap.** Nothing is "unfamiliar," "new to me," or "a gap" — check her guardrail table (`01-writing-rules.md` "do not flag as a gap" rows) FIRST; use its exact framing. A hesitation is answered by demonstration or by silence.
 9. **Honest WIWTR labels.** `$PIPE/wiwtr-checklist.md`, three fields per point: her exact text, the letter's rendering (or "ABSENT"), and a true label — `verbatim` (her string is literally in the letter; it gets grepped), `adapted` (her words, connectors adjusted), `resolved-by-proof` (with why her phrasing couldn't be carried), or `set-aside` (with reason). "The topic is covered" is never `verbatim`.
@@ -111,7 +125,7 @@ Greeting → **Opening** → **Philosophy** (a belief/POV about the discipline i
 5. `grep '—'` = zero; no colons in body.
 6. `wc -w` body ≤ 320 (250 if Strategic).
 7. Her words carried: the letter's best sentences are hers, not yours; shorthand developed, not pasted; nothing of hers erased into corporate polish.
-8. No CV fact restated; every proof paragraph does one job; at least one named outcome.
+8. No CV fact restated (Rule 6's three-way test); every paragraph serves at least one of the four purposes (§0), credo and strengths each appear somewhere; each employer named at most once, at most one paragraph opening "At [Employer]"; the measure sentences sit where the outline put them, in the outline's posture (§3b).
 9. No gap named; guardrail framings used where relevant.
 10. Read it once as the hiring manager: a person you'd want to meet, or a form that passed checks?
 

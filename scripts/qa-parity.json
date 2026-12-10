@@ -434,6 +434,27 @@
         "skills/career-engine-intake/SKILL.md",
         "skills/career-engine-new-application/SKILL.md"
       ]
+    },
+    {
+      "id": "term-letter-purpose-anchor-checks",
+      "_comment": "2026-12-10, per the user: the letter serves enthusiasm, gap coverage (when enabled), credo and strengths, is organized by idea not employer, and states the measure in a seniority posture. The gate section name is the contract the writer, the coach outline rules and the lint cite; a rename in one place leaves the others pointing at nothing.",
+      "term": "Letter-purpose and anchor checks",
+      "files": [
+        "skills/gatekeeper-checks/letter-gates.md",
+        "skills/gatekeeper-checks/scripts/pregate-lint.py"
+      ]
+    },
+    {
+      "id": "term-measurement-posture",
+      "_comment": "2026-12-10, per the user: 'at my seniority i wouldn't expect to be measured. i'd expect to measure.' The posture token travels coach outline -> letter-writer -> gatekeeper -> lint; every reader must name it.",
+      "term": "MEASURE(",
+      "files": [
+        "agents/career-coach.md",
+        "skills/gatekeeper-checks/coach-gates.md",
+        "skills/gatekeeper-checks/letter-gates.md",
+        "skills/letter-core/SKILL.md",
+        "skills/gatekeeper-checks/scripts/pregate-lint.py"
+      ]
     }
   ],
   "context_sets": [

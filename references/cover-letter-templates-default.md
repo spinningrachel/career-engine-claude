@@ -18,8 +18,8 @@ Layer 1 (universal mechanics) and Layer 2 (per-user parameters) embedded. Layer 
 | Punctuation | Zero em dashes. Zero colons in body copy. Zero semicolons. Commas chain clauses and lists. Exclamations {EXCLAMATION_COUNT} per letter (default 1–2). Parenthetical asides for warmth, never hedging. |
 | Vocabulary | Common words used variedly. Never upgrade to rarer synonym. Pick the right word and repeat it. |
 | Person and tense | First-person dense. Second person sparse (0–2 per letter). Present-tense spine, past tense for proof stories. |
-| Proof anchor | `At {COMPANY}, I {VERB}...` with comma. Name company, product, artifact specifically. Zero vague nouns. |
-| Philosophy before proof | One belief paragraph precedes career evidence. |
+| Employer as evidence | Each paragraph opens on its point; an employer appears after it, as evidence (`At {COMPANY}, I {VERB}...` mid-paragraph). Each employer named once per letter; at most one paragraph may open with `At {COMPANY}` (2026-12-10). Name company, product, artifact specifically. Zero vague nouns. |
+| Credo present | At least one belief statement in the professional's voice, in any paragraph (2026-12-10: purposes, not fixed slots). |
 | Employer's logic adopted | One passage argues the buyer's own market economics in their vocabulary, sourced from the JD's About/culture text. |
 | Parallel lists | Real parallels of real things pass (including 4–5 items). Rhetorical tricolons built to impress are banned. Max one triad per letter. |
 | Identity idiom | One per letter, rotated from {IDENTITY_IDIOM_POOL}. Default: `at heart` / `at my core` / `to the core`. Never two forms in one letter. |
@@ -82,6 +82,7 @@ Within the first two sentences the reader knows why this person, this company, r
 4. `I just finished {SPECIFIC_RECENT_PROOF} at {COMPANY}, so the {ROLE} role reads like the natural next build.`
 
 ## Block 2 — Philosophy Paragraph (2–3 sentences)
+*Credo (2026-12-10): may stand as its own paragraph or be folded into another; it must appear somewhere.*
 
 **Variants:**
 1. `I fundamentally believe {DOMAIN_CLAIM}. {MECHANISM}. {CONSEQUENCE with 1–2 JD tokens}.`
@@ -96,7 +97,7 @@ Within the first two sentences the reader knows why this person, this company, r
 2. `Here is how my experience maps to what you're building at {COMPANY}.`
 3. `Three parts of my background do this exact work.`
 
-**Exactly three bold-labeled bullets**, 2–3 sentences each. Bullet 1 = JD core competency. Bullet 2 = scale/leadership proof. Bullet 3 = differentiator.
+**Exactly three bold-labeled bullets**, 2–3 sentences each. Bullet 1 = the professional's core strength for this role's emphasis (never a restated JD duty). Bullet 2 = scale/leadership, told through a decision or reasoning the CV can't carry. Bullet 3 = differentiator. Each bullet names a different employer, or none (2026-12-10).
 
 **Bullet-body variants:**
 1. `**{LABEL}.** I mix {TECHNICAL_DEPTH} with {BUSINESS_IMPACT} to {OUTCOME}. At {COMPANY}, I {PROOF + metric}.`
@@ -106,6 +107,7 @@ Within the first two sentences the reader knows why this person, this company, r
 5. `**{LABEL}.** I scale {FUNCTION} using {TOOLS_AND_METHODS}, primarily {TOOL}, {TOOL}, and {TOOL}.`
 
 ## Block 4 — Objection Preemption (1–2 sentences)
+*Gap coverage (2026-12-10): only when `gap_handling_mode = enabled`; skip this block entirely otherwise.*
 
 **Mid-letter variants:**
 1. `With a small team, I {SMALL_TEAM_PROOF}. {WORK_STYLE_FIT} have been my only way of working for {TIME_PERIOD}.`
@@ -156,6 +158,7 @@ Vision teaser or diligence proof. No commitment vows in cold letters.
 3. `{IDENTITY_FRAMING} I'm a {SELF_LABEL}, a {SELF_LABEL}, and a {SELF_LABEL} who {CAPABILITY}.`
 
 ## Block 2 — Philosophy Paragraph (2–4 sentences)
+*Credo (2026-12-10): may stand as its own paragraph or be folded into another; it must appear somewhere.*
 Contractions on. Demonstrative threading binds it to the opening.
 
 **Variants:**
@@ -165,7 +168,7 @@ Contractions on. Demonstrative threading binds it to the opening.
 4. `Good {ROLE_PLURAL} want to {INTRINSIC_MOTIVATION}, and {COMPANY_ACTIVITY} is {EMOTIONAL_REACTION} for that reason. You take the work and adapt it to each {STAKEHOLDER}, learning the whole way through.`
 
 ## Block 3 — Woven Proof Paragraph 1 (3–4 sentences)
-Locative anchors, prose chronology, credentials and dates for trust readers, anecdotes for consumer readers.
+Open on the paragraph's point; the anchor variant below is the evidence sentence that follows it, never the first sentence (2026-12-10). Credentials and dates for trust readers, anecdotes for consumer readers. Across Blocks 3–4, each employer is named once and at most one paragraph opens with `At {COMPANY}`.
 
 **Anchor variants:**
 1. `At {COMPANY}, I led {SCOPE_LIST}, working shoulder to shoulder with {STAKEHOLDER_TYPE}.`
@@ -177,6 +180,7 @@ Locative anchors, prose chronology, credentials and dates for trust readers, ane
 Follow with one short reset variant.
 
 ## Block 4 — Woven Proof Paragraph 2 (2–4 sentences)
+Same rule as Block 3: point first, employer as evidence, a different employer from Block 3 (or none).
 
 **Founding/differentiator variants:**
 1. `As the founding {ROLE} at {COMPANY}, I owned {SCOPE_CATALOG}, end to end and through {OUTCOME_EVENT}.`
@@ -186,6 +190,7 @@ Follow with one short reset variant.
 5. `At {COMPANY}, I ran {FUNCTION} on {RESOURCE_CONSTRAINT}, stretching {COST_LEVER} until {OUTCOME}.`
 
 ## Block 5 — Objection Preemption (1–2 sentences, last third)
+*Gap coverage (2026-12-10): only when `gap_handling_mode = enabled`; skip this block entirely otherwise.*
 
 **Variants:**
 1. `This is important stuff, and perhaps a little {CONCERN} for a {BUYER} who {NEED} given their {PRESSURE} but also has to {DUTY}.`
@@ -219,9 +224,9 @@ Commitment or desire statement. One exclamation maximum.
 | Numerals (metrics tokens) | ≤{NUMERAL_COUNT_MAX, default 8} | ≤{NUMERAL_COUNT_MAX, default 2} |
 | Exclamations beyond greeting | ≤{EXCLAMATION_COUNT, default 1} | ≤{EXCLAMATION_COUNT, default 2}, never doubled |
 | Second-person usage | ≤{SECOND_PERSON_COUNT, default 0} | ≤{SECOND_PERSON_COUNT, default 2} |
-| Proof architecture | Scaffold line + 3 bold bullets | Woven chronology, 3–4 locative anchors |
+| Proof architecture | Scaffold line + 3 bold bullets | Point-led paragraphs, employers as evidence (each named once) |
 | Proof currency | Metrics, named artifacts, scale | Credentials, dates, anecdotes, frugality |
-| Objection placement | Mid-letter or P.S. | Last third |
+| Objection placement (only when gap handling enabled) | Mid-letter or P.S. | Last third |
 | Closing move | Vision teaser / diligence proof | Commitment or desire |
 | Parentheticals | ≤{PARENTHETICAL_COUNT, default 1} | ≤{PARENTHETICAL_COUNT, default 2} |
 
@@ -235,7 +240,7 @@ Commitment or desire statement. One exclamation maximum.
 - [ ] Attribution-safe phrasings used exactly (no overstating, no vague nouns)
 - [ ] Every claim traces to documented background or your own words; nothing repeats your CV
 - [ ] Opener names the role and the company within two sentences
-- [ ] Philosophy precedes proof; max one triad; one identity idiom
+- [ ] Credo stated somewhere; strengths shown; each employer named once, at most one "At [Employer]" opening; max one triad; one identity idiom
 - [ ] For founding/build-from-scratch: {STRATEGIC_LABEL} appears exactly once
 - [ ] JD culture/About text answered; bonus lines answered where honest; operational bullets skipped
 - [ ] No sentence shares 10+ consecutive words with the JD itself (reuse from your own prior letters is fine — even encouraged; only echoing the JD's own wording is the violation)
