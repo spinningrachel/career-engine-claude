@@ -34,6 +34,7 @@ do not remove an entry without confirming it left the source file too.)
 --------------------------------------------------------------------------
 """
 import argparse
+import os
 import re
 import sys
 
@@ -424,6 +425,101 @@ def check_letter_body_word_count(lines, strategic=False):
     return []
 
 
+# --------------------------------------------------------------------------
+# Paragraph anchors + measurement posture (letter-gates.md Gate 9,
+# "Letter-purpose and anchor checks", 2026-12-10). Mechanical parts only:
+# the gatekeeper still judges paragraph purpose and CV overlap.
+# --------------------------------------------------------------------------
+
+_AT_OPENING_RE = re.compile(r"^\s*At\s+((?!I\b)[A-Z][\w&.'-]*(?:\s+(?!I\b)[A-Z][\w&.'-]*)*)")
+_PASSIVE_MEASURE_RE = re.compile(
+    r"\b(?:expect(?:ed)?\s+to\s+be\s+(?:judged|measured)"
+    r"|I'?d\s+be\s+(?:judged|measured)"
+    r"|I\s+would\s+be\s+(?:judged|measured)"
+    r"|be\s+(?:judged|measured)\s+(?:on|by))\b",
+    re.IGNORECASE,
+)
+_OUTLINE_POSTURE_RE = re.compile(r"MEASURE\((measure|measured)\)", re.IGNORECASE)
+
+
+def _letter_paragraphs(lines):
+    """Body paragraphs as (first_line_index, text), split on blank lines.
+    Line indexes are into the full `lines` list (1-based in reports)."""
+    body = _find_letter_body(lines)
+    offset = 0
+    for i, line in enumerate(lines):
+        if re.match(r"^\s*Hi to\b", line, re.IGNORECASE):
+            offset = i + 1
+            break
+    paras, cur, cur_start = [], [], None
+    for j, line in enumerate(body):
+        if line.strip():
+            if cur_start is None:
+                cur_start = offset + j
+            cur.append(line.strip())
+        elif cur:
+            paras.append((cur_start, " ".join(cur)))
+            cur, cur_start = [], None
+    if cur:
+        paras.append((cur_start, " ".join(cur)))
+    return paras
+
+
+def check_paragraph_anchors(lines):
+    hits = []
+    paras = _letter_paragraphs(lines)
+    openings = []
+    # paras[0] holds the protected Opener paste: exempt from both checks.
+    for idx, text in paras[1:]:
+        m = _AT_OPENING_RE.match(text)
+        if m:
+            openings.append((idx, m.group(1)))
+    if len(openings) > 1:
+        for idx, name in openings[1:]:
+            hits.append(Violation(
+                idx + 1, "LETTER-AT-OPENING", f"At {name}",
+                "More than one paragraph opens with \"At [Employer]\" (letter-gates.md Gate 9 "
+                "letter-purpose and anchor checks, item 2; Tier 1). Open each paragraph on its "
+                "point; employers are evidence inside it.",
+                "violation"))
+    for idx, name in openings:
+        name_re = re.compile(r"\b" + re.escape(name) + r"\b")
+        # paras[0] is the opening paragraph (the protected, user-reviewed Opener paste):
+        # an employer it names never counts as a repeat (letter-gates.md Gate 9 item 2).
+        others = [i for i, t in paras[1:] if i != idx and name_re.search(t)]
+        if others:
+            hits.append(Violation(
+                others[0] + 1, "LETTER-EMPLOYER-REPEAT", name,
+                "Employer named in more than one paragraph (letter-gates.md Gate 9 letter-purpose "
+                "and anchor checks, item 2; Tier 1). Each employer is named at most once in the body.",
+                "violation"))
+    return hits
+
+
+def check_measure_posture(lines, posture=None):
+    if posture != "measure":
+        return []
+    return scan_lines(
+        lines, _PASSIVE_MEASURE_RE,
+        "LETTER-MEASURE-POSTURE",
+        "Measured-on framing under the `measure` posture (letter-gates.md Gate 9 letter-purpose "
+        "and anchor checks, item 4; Tier 1). Name what the professional would measure and how "
+        "they would decide with it.",
+        "violation",
+    )
+
+
+def posture_from_outline(draft_path):
+    """Read MEASURE(<posture>) from coach-outline.md beside the draft, if present."""
+    try:
+        path = os.path.join(os.path.dirname(os.path.abspath(draft_path)), "coach-outline.md")
+        with open(path, "r", encoding="utf-8") as f:
+            m = _OUTLINE_POSTURE_RE.search(f.read())
+        return m.group(1).lower() if m else None
+    except OSError:
+        return None
+
+
 def _find_section(lines, heading_re):
     start = None
     for i, line in enumerate(lines):
@@ -616,7 +712,7 @@ def scan_cv(lines):
     return hits
 
 
-def scan_letter(lines, strategic=False):
+def scan_letter(lines, strategic=False, posture=None):
     hits = []
     hits += phrase_check(
         lines, LETTER_INTENSIFIERS, None,
@@ -651,6 +747,8 @@ def scan_letter(lines, strategic=False):
         "warning",
     )
     hits += check_letter_body_word_count(lines, strategic=strategic)
+    hits += check_paragraph_anchors(lines)
+    hits += check_measure_posture(lines, posture=posture)
     return hits
 
 
@@ -658,12 +756,14 @@ def scan_letter(lines, strategic=False):
 # CLI
 # ==========================================================================
 
-def run_lint(path, doc_type, strategic=False):
+def run_lint(path, doc_type, strategic=False, posture=None):
     with open(path, "r", encoding="utf-8") as f:
         lines = f.read().splitlines()
     if doc_type == "cv":
         return scan_cv(lines)
-    return scan_letter(lines, strategic=strategic)
+    if posture is None:
+        posture = posture_from_outline(path)
+    return scan_letter(lines, strategic=strategic, posture=posture)
 
 
 def print_report(hits):
@@ -844,6 +944,27 @@ def selftest():
     expect_clean("LETTER-BODY-WORDCOUNT", letter_scan, clean_letter_wc, "LETTER-BODY-WORDCOUNT")
     expect_dirty("LETTER-BODY-WORDCOUNT", letter_scan, dirty_letter_wc, "LETTER-BODY-WORDCOUNT")
 
+    # LETTER-AT-OPENING / LETTER-EMPLOYER-REPEAT (2026-12-10)
+    clean_anchor = "Hi to the team!\n\nI believe docs are product.\n\nAt Acme, I chose X over Y.\n\nThe team I build ships on time.\n\nLooking forward,\n{{USER_FULL_NAME}}"
+    dirty_anchor = "Hi to the team!\n\nI want this role.\n\nAt Acme, I built docs.\n\nAt Beta Corp, I owned support.\n\nWhat Acme taught me is why.\n\nLooking forward,\n{{USER_FULL_NAME}}"
+    expect_clean("LETTER-AT-OPENING", letter_scan, clean_anchor, "LETTER-AT-OPENING")
+    expect_dirty("LETTER-AT-OPENING", letter_scan, dirty_anchor, "LETTER-AT-OPENING")
+    expect_clean("LETTER-EMPLOYER-REPEAT", letter_scan, clean_anchor, "LETTER-EMPLOYER-REPEAT")
+    expect_dirty("LETTER-EMPLOYER-REPEAT", letter_scan, dirty_anchor, "LETTER-EMPLOYER-REPEAT")
+    dirty_noncomma = "Hi to the team!\n\nI want this role.\n\nAt Visual Layer I owned the function.\n\nWhat Visual Layer taught me is why.\n\nLooking forward,\n{{USER_FULL_NAME}}"
+    expect_dirty("LETTER-EMPLOYER-REPEAT(no comma)", letter_scan, dirty_noncomma, "LETTER-EMPLOYER-REPEAT")
+    opener_named = "Hi to the team!\n\nAt Acme I learned to love docs, so this role fits.\n\nI believe docs are product. Acme proved it.\n\nLooking forward,\n{{USER_FULL_NAME}}"
+    expect_clean("LETTER-EMPLOYER-REPEAT(opener exempt)", letter_scan, opener_named, "LETTER-EMPLOYER-REPEAT")
+
+    # LETTER-MEASURE-POSTURE (2026-12-10) -- only under posture=measure
+    measure_scan = lambda ls: scan_letter(ls, posture="measure")
+    measured_scan = lambda ls: scan_letter(ls, posture="measured")
+    passive = "Hi to the team!\nI'd expect to be judged on every release shipping on time.\nLooking forward,\n{{USER_FULL_NAME}}"
+    active = "Hi to the team!\nI'd measure the team on releases shipping on time.\nLooking forward,\n{{USER_FULL_NAME}}"
+    expect_dirty("LETTER-MEASURE-POSTURE", measure_scan, passive, "LETTER-MEASURE-POSTURE")
+    expect_clean("LETTER-MEASURE-POSTURE", measure_scan, active, "LETTER-MEASURE-POSTURE")
+    expect_clean("LETTER-MEASURE-POSTURE(measured)", measured_scan, passive, "LETTER-MEASURE-POSTURE")
+
     if failures:
         print("SELFTEST FAILED:")
         for f in failures:
@@ -859,6 +980,9 @@ def main():
     parser.add_argument("--type", choices=["cv", "letter"], help="Document type.")
     parser.add_argument("--strategic", action="store_true",
                          help="Letter only: use the 250-word Strategy=Strategic ceiling instead of 320.")
+    parser.add_argument("--posture", choices=["measure", "measured"],
+                         help="Letter only: measurement posture. Default: read MEASURE(<posture>) "
+                              "from coach-outline.md beside the draft, if present.")
     parser.add_argument("--selftest", action="store_true", help="Run embedded fixture self-tests and exit.")
     args = parser.parse_args()
 
@@ -869,7 +993,7 @@ def main():
     if not args.type or not args.file:
         parser.error("--type and <file.md> are required (or pass --selftest)")
 
-    hits = run_lint(args.file, args.type, strategic=args.strategic)
+    hits = run_lint(args.file, args.type, strategic=args.strategic, posture=args.posture)
     violations = print_report(hits)
     sys.exit(1 if violations > 0 else 0)
 
