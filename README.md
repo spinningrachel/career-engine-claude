@@ -85,10 +85,22 @@ Everything beyond this quick start lives in the **[Wiki](https://github.com/spin
 
 ## Changelog
 
-### 2026-12-06 — CV tools preference
+### 2026-12-11 — CV tools preference
 
 **New features**
 - **`cv_tools.mode` CV preference (issue #26)** — a new optional `pipeline-preferences.json` key decides whether a Detailed CV carries a `## TOOLS` section. `auto` (the default, also when the key is absent) keeps the existing Role Type/JD heuristic exactly; `enabled` always includes the section, and every tool the JD names that you have documented must appear in it (the gatekeeper's CV Check Gate 0 fails the CV otherwise); `disabled` never includes it, and tool-name keywords are then excluded from Gate 0's coverage thresholds so they can't deadlock a revision loop. No mode ever adds an undocumented tool, Brief CVs still never have a Tools section, and the no-tool-names-in-bullets ban is unchanged. Setup asks the question once.
+
+### 2026-12-10 — Cover letters: argument, not CV tour
+
+**Improvements**
+- **The letter has four purposes** — enthusiasm, gap coverage (only when gap handling is enabled), the professional's credo, and their core strengths. Per the user: "the cover letter should never be a cv regurgitation nor a checklist. it must be only a way to show enthusiasm, when enabled, cover gap issues, and always showcase the core creedo of the professional" and "showcase the professional's core strengths. and of course, no single para should necessarily be dedicated to only a single point and vice versa." A paragraph may serve several purposes; one that serves none is cut.
+- **Outlines are organized by idea, not employer.** Each outline line states a point and the purposes it serves. `LEAD:` is optional, because "not every para and not even every letter always has to cite specific experiences." There are at most 3 argument lines and no JD-duty lines. Each employer is named once, with at most one "At [Employer]" opening.
+- **The "what the CV can't say" test** replaces the 2026-10-21 outline-evidence exception. If the CV already carries a point, it is skipped. If the CV can't carry it (a judgment, a trade-off, why), it is used. If the CV has the headline but not the detail, only the detail is cited.
+- **Measurement is a thread in the right posture, for every role.** Director, Head, VP, Chief, and GM roles, and Strategic letters, say what the professional would measure and decide. Other roles say how the seat is judged. Per the user: "at my seniority i wouldn't expect to be measured. i'd expect to measure." The new optional `measurement_posture` key overrides the default. A standalone measure paragraph passes only when it connects to the paragraph before it.
+- **Gate 9 blocks are now purposes.** Philosophy becomes Credo, in any position. Proof becomes Strengths, and a named outcome is optional. Objection-Preemption becomes Gap coverage and is required only when gap handling is enabled.
+
+**Bug fixes**
+- **Employer-tour letters passed every gate.** coach-gates item 12, letter-gates Gate 9 ("Letter-purpose and anchor checks"), and three new lint checks now fail them: `LETTER-AT-OPENING`, `LETTER-EMPLOYER-REPEAT`, and `LETTER-MEASURE-POSTURE`. A new regression case, `scripts/test-letter-regression.sh`, carries the original letter, anonymized.
 
 ### 2026-11-08 — Core Company Facts
 

@@ -4,7 +4,7 @@
 
 ## [CL] §7 — Cover Letter Universal Shape (correctness, not style)
 
-**Three blocks, every letter:** Greeting → Opener (1-3 sentences) → Proof (1-3 paragraphs, one job each) → Close (1-3 sentences) → Sign-off.
+**Three blocks, every letter:** Greeting → Opener (1-3 sentences) → Proof (1-3 paragraphs; amended 2026-12-10: a paragraph may serve several of the four purposes — enthusiasm, gap coverage when enabled, credo, strengths) → Close (1-3 sentences) → Sign-off.
 
 **Greeting:** exactly "Hi to the [Company] team!" or "Hi to [Name]!" — never "Dear Hiring Manager." Stealth roles (no public company name): "Hi to the team!"
 
@@ -147,7 +147,7 @@ What the three annotations share: her sentences put a person up front, land the 
 
 **Company-research recitation — banned.** Research facts about the company — headcount/org size, acquisition or ownership history, funding, founding year, valuation — are targeting context for the writer, never letter content. The reader works there; reciting their own company's dossier back at them reads as performed diligence, not fit. A real rejected letter opened with "a founding GTM Leader building from a blank page inside the roughly 100,000-person organization SAP folded WalkMe into back in 2023" — every fact in that clause is company research, none of it is her. This ban holds regardless of grammatical subject: putting "I" in front of the dossier line does not exempt it from the analyst-paragraph family. A company fact may appear only when it arrives inside her own verbatim WIWTR/Bank reaction — and even then, state the reaction, not the dossier line.
 
-**The letter-writer's input contract is an allowlist (2026-07-14; outline restored 2026-07-16): exactly three content inputs — the final CV, `Role emphasis`, and Why I Want This Role — plus the coach's pre-draft outline (`$PIPE/coach-outline.md`, structural spine: per-paragraph claim / LEAD / SUPPORT argument plan (2026-10-21), structure and aim only, never a content source), identity (company + role title), and routing tokens (`Strategy`, template selection, `gap_handling_mode`).** It never receives `Role summary`, `Landscape`, `Culture`, `Keywords`, `Gap handling` property content (the one-word `gap_handling_mode` token is routing, not content), `Relationship type`, JD text, the recruiter review, or any coach analysis file beyond the outline — and must not read them from `$PIPE` on its own. Within the allowlist, the same discipline applies: `Role emphasis` (and any legacy coach-context block still sitting inside an old row's WIWTR — the block itself was retired 2026-07-23) is a targeting signal, never a quarry for sentences — no fact enters the letter from it unless it independently traces to WIWTR, the Motivation Bank, or documented background. A letter that quotes pipeline analysis back at the reader fails the analyst-paragraph ban (§8) and the company-research recitation ban above. The pipeline's research exists so the orchestrator and coach route well; the letter is built from her material, aimed at `Role emphasis`.
+**The letter-writer's input contract is an allowlist (2026-07-14; outline restored 2026-07-16): exactly three content inputs — the final CV, `Role emphasis`, and Why I Want This Role — plus the coach's pre-draft outline (`$PIPE/coach-outline.md`, structural spine: per-paragraph claim / LEAD / SUPPORT argument plan (2026-10-21; amended 2026-12-10: per paragraph a point, the purposes it SERVES, an optional LEAD/SUPPORT, and one MEASURE(posture) line), structure and aim only, never a content source), identity (company + role title), and routing tokens (`Strategy`, template selection, `gap_handling_mode`).** It never receives `Role summary`, `Landscape`, `Culture`, `Keywords`, `Gap handling` property content (the one-word `gap_handling_mode` token is routing, not content), `Relationship type`, JD text, the recruiter review, or any coach analysis file beyond the outline — and must not read them from `$PIPE` on its own. Within the allowlist, the same discipline applies: `Role emphasis` (and any legacy coach-context block still sitting inside an old row's WIWTR — the block itself was retired 2026-07-23) is a targeting signal, never a quarry for sentences — no fact enters the letter from it unless it independently traces to WIWTR, the Motivation Bank, or documented background. A letter that quotes pipeline analysis back at the reader fails the analyst-paragraph ban (§8) and the company-research recitation ban above. The pipeline's research exists so the orchestrator and coach route well; the letter is built from her material, aimed at `Role emphasis`.
 
 **No manufactured passion hierarchy.** Never rank one interest above the rest of her field — "what I care about most," "the work I love most," "nothing excites me more," or any superlative preference claim — unless she said it verbatim in WIWTR, the Motivation Bank, `03-framework.md`, or a delivered letter. A tagged Bank entry showing genuine interest in a topic (e.g. PLG) is evidence she cares about it, never evidence she cares about it *more than everything else in marketing* — escalating a documented interest into a superlative is fabrication of a preference she has never stated.
 
@@ -178,7 +178,7 @@ What the three annotations share: her sentences put a person up front, land the 
 - [ ] Greeting exactly "Hi to the [Company] team!" / "Hi to [Name]!"
 - [ ] Word count ≤320, or ≤250 if `Strategy = Strategic` (excluding greeting/sign-off), counted via `wc -w` on the body text — not estimated
 - [ ] Role title appears using exact JD phrasing
-- [ ] Every proof paragraph does exactly one thing — nothing restates a CV bullet
+- [ ] Every paragraph serves at least one of the four purposes (one paragraph may serve several) — nothing restates a CV bullet (the "what the CV can't say" test)
 - [ ] No paragraph over 4 lines; close is its own paragraph
 
 **Opening (run first):**
@@ -210,7 +210,7 @@ What the three annotations share: her sentences put a person up front, land the 
 **Content:**
 - [ ] Every sentence adds something not in the CV, or expands compellingly on something the CV can't carry — otherwise cut it
 - [ ] No CV fact repeated (verbatim or equivalent words) anywhere in the letter
-- [ ] At least one specific number or named outcome
+- [ ] Strengths shown (a named outcome welcome but optional, 2026-12-10: "not every para and not even every letter always has to cite specific experiences"); each employer named once, at most one "At [Employer]" opening
 - [ ] No overreach — no claim generalized across roles beyond what's documented for each
 - [ ] No company-research fact (org size, ownership/acquisition history, funding, founding year) recited in letter text; no sentence whose only source is `Role emphasis` or any other pipeline material (§10)
 - [ ] "zero to"/"from zero" appears at most once — and not at all if "from scratch" is present (§2)
