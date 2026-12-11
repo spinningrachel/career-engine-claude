@@ -84,7 +84,7 @@ Return findings in this exact structure:
 
 | Dimension | What to check |
 |---|---|
-| **Keyword match** | Keywords are tiered (Critical / Important / Nice-to-have). Check Critical first — hard ATS filters. Count present vs. missing per tier; state coverage explicitly. Required: Critical ≥80%, Important ≥60%. Nice-to-have is advisory only. |
+| **Keyword match** | Keywords are tiered (Critical / Important / Nice-to-have). Check Critical first — hard ATS filters. Count present vs. missing per tier; state coverage explicitly. Required: Critical ≥80%, Important ≥60%. Nice-to-have is advisory only. When `pipeline-preferences.json` → `cv_tools.mode` is `disabled`, leave tool, product and technology names out of the Critical/Important counts, as cv-gates Gate 0 does, and never ask for them to be added. |
 | **Top-third impact** | First third of the CV gets 80% of attention. Does it immediately establish fit? |
 | **Impact clarity** | Every bullet should show outcome or scope, not just responsibility. |
 | **Seniority calibration** | Right level for this role? Too junior, too senior, or miscalibrated? |

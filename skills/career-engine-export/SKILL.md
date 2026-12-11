@@ -288,7 +288,7 @@ Standard `##` headings map automatically to the `Heading 2` style from the templ
 ## SKILLS & EXPERTISE
 ## EXPERIENCE
 ## CONSULTING
-## TOOLS          ← optional; include only when JD specifies relevant tools
+## TOOLS          ← per cv_tools.mode (writer-craft/cv.md §5); never in Brief
 ```
 
 **Never include in cv-writer output:** `## EDUCATION`, `## LANGUAGES`, `## ADDITIONAL` — these are injected automatically by the user's Word macros after DOCX export. They must not appear in the markdown passed to pandoc. If they appear, the macro will duplicate them in the final document.
