@@ -357,6 +357,7 @@
         "agents/cv-writer.md",
         "skills/gatekeeper-checks/cv-gates.md",
         "agents/gatekeeper.md",
+        "agents/recruiter-reviewer.md",
         "references/cv-self-check.md",
         "skills/career-engine-setup/SKILL.md",
         "CLAUDE.md"
