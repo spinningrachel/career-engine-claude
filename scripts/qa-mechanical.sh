@@ -774,7 +774,20 @@ for pat in "mcp__linkedin-mcp__" "jobs-guest/jobs/api"; do
   done
 done
 expect_ge "35f" "skills/career-engine-intake/SKILL.md" "never fetched" 1
-expect_ge "35f" "CONNECTORS.md" "LinkedIn is not accessed" 1
+expect_ge "35f" "CONNECTORS.md" "LinkedIn pages are never opened, fetched or scraped" 1
+# 2026-12-29: one exception, off by default — LinkedIn data returned by a connector the user
+# named in network_sources, for people search only. Both halves (the ban, the scope) must stay.
+expect_ge "35f" "references/connector-discovery.md" "Banned, with no exception" 1
+expect_ge "35f" "references/connector-discovery.md" "a connector the user named in .network_sources. may return LinkedIn data" 1
+expect_ge "35f" "references/connector-discovery.md" "Job-posting lookup and job sourcing stay LinkedIn-free" 1
+expect_ge "35f" "skills/career-engine-intake/SKILL.md" "JD lookup never uses LinkedIn data" 1
+expect_ge "35f" "agents/source-open-roles.md" "Job sourcing never uses LinkedIn data tools" 1
+expect_ge "35f" "skills/career-engine-setup/SKILL.md" "LinkedIn restricts automated access" 1
+expect_eq0 "35f" "skills/career-coach/coach-research.md" "LinkedIn People tab"
+expect_eq0 "35f" "skills/career-coach/coach-analysis.md" "Search LinkedIn for"
+for f in career-coach technical-writer freelance-manager source-open-roles role-prioritizer; do
+  expect_ge "35f" "agents/$f.md" "^disallowedTools:.*mcp__linkedin-mcp" 1
+done
 
 # ================================================================
 # Check 38 — Mechanical word count enforced, not self-estimated
@@ -1217,6 +1230,35 @@ expect_ge "76" "skills/career-coach/coach-research.md" "Competitors are chosen b
 expect_ge "76" "skills/gatekeeper-checks/coach-gates.md" "Competitor category fit" 1
 c76=$(grep -n "^  ## Company & Org" "$TARGET/skills/career-coach/coach-output.md" 2>/dev/null | wc -l | tr -d ' ')
 if [ "$c76" -eq 0 ]; then report "76" 1 ""; else report "76" 0 "coach-output.md Landscape template still has a Company & Org heading"; fi
+
+# ================================================================
+# Check 77 — Network sources and connector-wide research (2026-12-29, per the user)
+# ================================================================
+expect_file "77" "references/connector-discovery.md"
+expect_ge "77" "references/connector-discovery.md" "Use every connector; expect rejections" 1
+expect_ge "77" "references/connector-discovery.md" "A skipped connector is never evidence" 1
+expect_ge "77" "references/connector-discovery.md" "Look inside aggregators" 1
+expect_ge "77" "references/connector-discovery.md" "Never state a connection no source returned" 1
+expect_ge "77" "references/connector-discovery.md" "Search every .network_sources. entry, in order, every time" 1
+if python3 - "$TARGET/references/pipeline-preferences.json" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get("network_sources") == [] and d.get("research_connectors") == [] and "allow_paid_lookups" not in d else 1)
+PY
+then report "77" 1 ""; else report "77" 0 "pipeline-preferences.json: network_sources and research_connectors must exist and ship empty, with no allow_paid_lookups key"; fi
+for f in career-coach technical-writer freelance-manager source-open-roles role-prioritizer; do
+  expect_eq0 "77" "agents/$f.md" "^tools:"
+done
+expect_ge "77" "agents/career-coach.md" "Read-only tool use" 1
+expect_ge "77" "agents/technical-writer.md" "Read-only on connectors" 1
+expect_ge "77" "agents/freelance-manager.md" "Read-only on connectors" 1
+expect_ge "77" "skills/career-coach/coach-research.md" "Sources not searched" 1
+expect_ge "77" "skills/career-engine-intake/SKILL.md" "Connectors not searched, if any" 1
+expect_ge "77" "skills/career-engine-edit/SKILL.md" "Connectors not searched, if any" 1
+expect_ge "77" "skills/career-engine-setup/SKILL.md" "Network and research connectors" 1
+expect_eq0 "77" "skills/career-coach/coach-output.md" "every row tagged"
+expect_eq0 "77" "skills/career-engine-intake/SKILL.md" "every row is tagged"
+expect_ge "77" "agents/qa-plugin.md" "Check 77" 1
 
 # ================================================================
 # Check 73 — Manifest version is bumped on every shipped build (2026-10-15)

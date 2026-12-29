@@ -85,6 +85,28 @@ Everything beyond this quick start lives in the **[Wiki](https://github.com/spin
 
 ## Changelog
 
+### 2026-12-29 — Your network and all your connectors
+
+**New features**
+- **Your own network is searched for every researched role.** List where your network can be searched in the new optional `network_sources` key. The career coach searches every entry for hiring managers, internal advocates and introductions, merges duplicates, and shows the source and any connection path. With no list, it uses any connected network-search tool it finds, except LinkedIn data tools. Public web research always runs as well.
+- **All online research uses your connectors.** The career coach, intake, edit, prioritization, sourcing, technical writer and freelance manager now find relevant connectors by purpose, including tools held inside aggregator connectors, and use them alongside web search. The optional `research_connectors` key lists ones to always include. New connectors work without a plugin update.
+- **Setup and the career coach can set both keys.** Setup asks two short questions; later, tell the coach "add a network source."
+
+**Improvements**
+- **A connector that is out of credits is not a failure.** Per the user: "there will be instances (sometimes many) that the calls are rejected and that shoulnd't cause the agent to think it has failed." Agents try every relevant connector, skip any that reject the call for credits, quota or an ended trial, never read that as "not found", and name it once in the run summary. They never buy credits or upgrade a plan.
+- **Confidence labels mean something in the outreach map.** Each person is `[HIGH]`, `[MEDIUM]` or `[LOW]` based on what a source confirmed. The map's table is unchanged.
+
+**Changed (per the user's 2026-12-29 request)**
+- **Fixed tool allowlists removed** from `career-coach`, `technical-writer` and `freelance-manager`, which blocked them from calling connectors: "no tools allowlist, plus an explicit read-only rule. Check every other agent that searches online." `linkedin-mcp` stays blocked on every agent that searches online.
+- **The blanket `[LOW]` tag and the web-only outreach rule are replaced:** "Replace the blanket [LOW] tag with the existing confidence labels, based on what a source confirmed" and "Keep public web research as an addition, and as the fallback."
+- **LinkedIn has one exception, off by default:** "LinkedIn data returned by a connector the user named in network_sources." It covers people search only. LinkedIn pages are still never opened, fetched or scraped, and `linkedin-mcp` is still never used. Setup explains first that LinkedIn restricts automated access and that some connectors resell scraped data.
+
+**Bug fixes**
+- **Leftover instructions to check LinkedIn pages** in the coach's research and hiring-manager steps contradicted the 2026-10-31 ban. They now point to your network sources, team pages and connected people sources.
+- **A connector ID from one installation** was written into the Upwork steps, so they could not work for anyone else. The tool is now found by name.
+
+**Upgrading:** no action required. Both keys are optional.
+
 ### 2026-12-10 — Cover letters: argument, not CV tour
 
 **Improvements**

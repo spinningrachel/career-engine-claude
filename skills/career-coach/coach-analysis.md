@@ -193,7 +193,7 @@ Surface this reading in `Role emphasis`, and let it guide the `Strategy` letter-
 | `Relationship type` | Full time / Part time / Temporary / Fractional. |
 | `Gap handling` | The material gaps and how to handle each (max 3), or `N/A`. |
 | `Culture` | A concise, sourced hypothesis about working style and operating environment. |
-| `Hiring Manager's Name` | Best-inferred HM name (confirmed from JD/LinkedIn/site, or marked inferred/uncertain). |
+| `Hiring Manager's Name` | Best-inferred HM name (confirmed from JD/network source/site, or marked inferred/uncertain). |
 | `Hiring manager's role` | HM's inferred title + functional context, including who likely runs the process vs. who the role reports to. |
 | `Person who Advertised Role (if not Hiring Manager)` | The poster/recruiter when different from the HM. |
 | `Manager role confirmed` | `Yes` or `No; this is only a hypothesis`. |
@@ -400,11 +400,11 @@ If the specific AI category (e.g., conversational AI, NLP, voice agents) is not 
 
 **`Date first advertised`** — When was this role *first* posted? **One site is not enough.** Boards reset the displayed date on every re-post or syndication, so the same role routinely shows "2 days ago" on one site and "6 weeks ago" on another — and the *earliest* credible date is the true one. Procedure:
 
-1. Gather a date from at least two independent sources: LinkedIn "posted X days ago" (calculate the actual calendar date), the original job-board timestamp, the company's own ATS/careers listing, URL date parameters, and any other version surfaced during the JD-mirror search.
+1. Gather a date from at least two independent sources: a board's "posted X days ago" (calculate the actual calendar date), the original job-board timestamp, the company's own ATS/careers listing, URL date parameters, and any other version surfaced during the JD-mirror search.
 2. **Take the earliest credible date** across all sources — not the date on the URL you happened to start from.
 3. Confidence: `[HIGH]` only when a primary source (the company's own ATS/careers page) gives the date, OR when ≥2 independent sources agree. `[LOW]` when only one source was reachable, or sources disagree and none is primary — in that case record a range (`earliest seen – latest seen`) rather than a single date, and note which sources gave which.
 4. If the role has been open >60 days (measured from the earliest date), flag it prominently. If no date is findable on any source, write `Unknown [LOW]` — never guess or approximate a single date.
-5. **Mechanical effort floor (2026-07-29 — a real audit found ~40% of researched roles blank, alongside the confirmed lazy-negative pattern):** if ANY source seen this run displayed a posting age of any kind — LinkedIn "posted X days/weeks ago", a board timestamp, a URL date parameter — `Unknown` is prohibited: compute the calendar date and return it `[LOW]`. `Unknown` is only permitted when every source consulted showed no date signal at all, and the Research confidence check block names those sources.
+5. **Mechanical effort floor (2026-07-29 — a real audit found ~40% of researched roles blank, alongside the confirmed lazy-negative pattern):** if ANY source seen this run displayed a posting age of any kind — "posted X days/weeks ago", a board timestamp, a URL date parameter — `Unknown` is prohibited: compute the calendar date and return it `[LOW]`. `Unknown` is only permitted when every source consulted showed no date signal at all, and the Research confidence check block names those sources.
 6. Intake merges your value **earliest-wins** against the existing property (`career-engine-intake/SKILL.md` Step 0.9a): a populated date is never cleared and never moved later, and an empty field falls back to the row's creation date. Your job is only this run's earliest credible candidate — never return a value shaped to "correct" a prior date to something later.
 
 **`Remote compatibility`** — "Remote" does not mean the same thing everywhere, and misreading it wastes significant effort. Classify against `USER_LOCATION_COUNTRY` (`01-writing-rules.md` §8):
@@ -415,22 +415,22 @@ If the specific AI category (e.g., conversational AI, NLP, voice agents) is not 
 
 **When in doubt, classify `Ambiguous` rather than worldwide-compatible** — a false positive here wastes more effort than a false negative. Output: `Confirmed worldwide` | `Confirmed region-restricted ([region])` | `Ambiguous — [reason and what was checked]`.
 
-**`Hiring Manager's Name`** — Name + title [HIGH], or hypothesis [LOW], or "Not identifiable."
+**`Hiring Manager's Name`** — Name + title [HIGH], name found but title or company unconfirmed [MEDIUM], or hypothesis [LOW], or "Not identifiable."
 
 **How to identify — do not shortcut this. Work through every step before marking "Not identifiable."**
 
 1. **Read the JD text.** Check the byline, "reports to" language, and any named title in the reporting structure. If the JD names a reporting title (e.g., "reports to the CMO"), that title + company is your next search query — go to step 3 immediately.
 2. **Read the company About Us / Team page.** This is mandatory — not optional. Open the page and read it. Note any {{USER_PROFESSION}} function leaders by name and title.
-3. **Google `"[title]" [company name]`** — e.g., `"CMO" Northwind` or `"VP Marketing" Acme Corp`. This often surfaces the person's name directly in search snippet text, press mentions, or LinkedIn previews without requiring a login. Read the first page of results.
-4. **Search LinkedIn for the company** and scan **all** people with {{USER_PROFESSION}} titles — not just the most senior one. Map the org layer by layer using {{USER_FUNCTION_SENIORITY_HIERARCHY}} as the reference for title tiers. The most senior {{USER_PROFESSION}} leader is often NOT the hiring manager.
+3. **Google `"[title]" [company name]`** — e.g., `"CMO" Northwind` or `"VP Marketing" Acme Corp`. This often surfaces the person's name directly in search snippet text, or press mentions without requiring a login. Read the first page of results; never open a LinkedIn page.
+4. **Search the user's network sources and any people-search connector for the company** (`references/connector-discovery.md` §5; `coach-research.md` dimension 10) and scan **all** people with {{USER_PROFESSION}} titles — not just the most senior one. Map the org layer by layer using {{USER_FUNCTION_SENIORITY_HIERARCHY}} as the reference for title tiers. The most senior {{USER_PROFESSION}} leader is often NOT the hiring manager.
 5. **Check B2B intelligence platforms.** Search theorg.com, Crunchbase, and ZoomInfo for the company. A Google search for `[company name] theorg` or `[company name] site:theorg.com` is a fast entry point.
 6. **Apply org-layer logic.** If both a top-tier and a mid-tier {{USER_PROFESSION}} leader are visible, the mid-tier leader is the likely hiring manager for any role below the top tier. Do not default to the most senior title.
-7. **If a name is found, check their digital footprint.** Review their LinkedIn posts, company blog articles, X/Twitter if public, and any published interviews — this surfaces culture signals, priorities, and framing that feeds `Role emphasis`.
+7. **If a name is found, check their digital footprint.** Review their company blog articles, talks, X/Twitter if public, and any published interviews — this surfaces culture signals, priorities, and framing that feeds `Role emphasis`.
 8. Flag explicitly in `Patterns` if there is a layer between the most senior {{USER_PROFESSION}} leader and this role.
 
 **`Person who Advertised Role (if not Hiring Manager)`** — Name + title | Same as hiring manager | Not identifiable. [HIGH/LOW]
 
-**How to identify:** Check the JD posting on the source job board for a poster name or recruiter byline. Search LinkedIn for the company's recruiter or talent team — cross-reference any name visible on the job posting.
+**How to identify:** Check the JD posting on the source job board for a poster name or recruiter byline. Search the network sources, people-search connectors and the public web for the company's recruiter or talent team — cross-reference any name visible on the job posting.
 
 **`Hiring manager's role`** — Title + 1 sentence on what their org position implies for the user's seniority and accountability. Hypothesis flag if not confirmed. [HIGH/LOW]
 

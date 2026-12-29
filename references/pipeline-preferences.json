@@ -52,6 +52,10 @@
   "title_variants": {
     "description": "Search variant sets per target title, ~6-8 each (seniority variants like Lead/Manager/Director/Head/VP, phrasing variants like PMM/Product Marketing Manager, adjacent-function variants). Keys are your target titles; values are arrays of variant strings searched at sourcing time. Example: {\"Head of Marketing\": [\"VP Marketing\", \"Marketing Director\", \"Head of Growth\", \"GTM Lead\"]}. Seeded on first sourcing run if empty; human-editable any time."
   },
+  "network_sources": [],
+  "network_sources_description": "OPTIONAL. Where your own network can be searched for hiring managers, advocates and introductions. Ordered list of {\"network\": \"\", \"connector\": \"\"}: network = a label you recognise, connector = the connector's name as it appears in your Claude settings. Every entry is searched every time. Empty = any connected network-search tool is used, except LinkedIn data tools. Naming a connector here is the only way LinkedIn data is ever used: LinkedIn restricts automated access, and some connectors resell scraped data.",
+  "research_connectors": [],
+  "research_connectors_description": "OPTIONAL. Connectors to include in all online research (company, market, reviews, news), as they appear in your Claude settings. Other relevant connected connectors are found and used automatically, so leave this empty unless you want to be sure one is included. Free plans and trials are fine: a connector that is out of credits is skipped and named in the run summary.",
   "remote_preference": "",
   "exclusion_patterns": [],
   "default_search_time_range": "last week",

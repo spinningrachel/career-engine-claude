@@ -425,6 +425,62 @@
       "_comment": "2026-11-03, per the user: agents must be pedantic about checking access because a single failed call or missing tool name often wrongly signals no access. The retry-before-unavailable rule must appear in the sourcing gate, the intake ladder rung, and the registry's Discovery section."
     },
     {
+      "id": "term-connector-discovery-shared",
+      "_comment": "2026-12-29, per the user: every agent that searches online uses all relevant connectors and treats credit rejections as normal. The rules live in this one file; a consumer that stops citing it reverts to web-search-only research or to reading a rejection as a failure.",
+      "term": "connector-discovery.md",
+      "files": [
+        "agents/career-coach.md",
+        "agents/role-prioritizer.md",
+        "agents/source-open-roles.md",
+        "agents/technical-writer.md",
+        "agents/freelance-manager.md",
+        "skills/career-coach/coach-research.md",
+        "skills/career-engine-intake/SKILL.md",
+        "skills/career-engine-edit/SKILL.md",
+        "skills/source-open-roles/SKILL.md",
+        "references/job-sourcing-mcp-registry.md",
+        "references/REFERENCES.md"
+      ]
+    },
+    {
+      "id": "term-network-sources",
+      "_comment": "2026-12-29: the user's network connectors, and the only switch for the LinkedIn data exception.",
+      "term": "network_sources",
+      "files": [
+        "references/pipeline-preferences.json",
+        "references/connector-discovery.md",
+        "references/career-data-structure.md",
+        "references/REFERENCES.md",
+        "agents/career-coach.md",
+        "skills/career-coach/coach-research.md",
+        "skills/career-engine-intake/SKILL.md",
+        "skills/career-engine-setup/SKILL.md",
+        "skills/career-engine-orchestrator/orchestrator-queue.md",
+        "CONNECTORS.md"
+      ]
+    },
+    {
+      "id": "term-research-connectors",
+      "_comment": "2026-12-29: connectors always included in online research.",
+      "term": "research_connectors",
+      "files": [
+        "references/pipeline-preferences.json",
+        "references/connector-discovery.md",
+        "references/career-data-structure.md",
+        "references/REFERENCES.md",
+        "agents/career-coach.md",
+        "agents/role-prioritizer.md",
+        "agents/source-open-roles.md",
+        "agents/technical-writer.md",
+        "agents/freelance-manager.md",
+        "skills/career-coach/coach-research.md",
+        "skills/career-engine-intake/SKILL.md",
+        "skills/career-engine-setup/SKILL.md",
+        "skills/career-engine-orchestrator/orchestrator-queue.md",
+        "CONNECTORS.md"
+      ]
+    },
+    {
       "id": "term-run-records",
       "_comment": "2026-11-08, per the user: reports live flat in agent-data, the run is recorded in the user's chosen log (default or flexible schema), then scratch is deleted. The skill name is the contract: all three pipelines' closing steps, setup, and the post-run orchestrator cite it; a rename in one place leaves a pipeline writing scratch it never cleans.",
       "term": "skills/run-records/SKILL.md",

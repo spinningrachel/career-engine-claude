@@ -797,7 +797,7 @@ Mechanized: covered by scripts/qa-mechanical.sh (CHECK 35d) — run via the Mech
 
 ### Check 35f — LinkedIn is never scraped (2026-10-31, per the user: "Yes, plan the removal")
 
-Mechanical (`scripts/qa-mechanical.sh` Check 35f): no linkedin-mcp tool-name prefix and no guest-endpoint path in `agents/`, `skills/`, `references/`, `hooks/`, `.claude/`; intake Step 0.5 states a LinkedIn URL is "never fetched"; `CONNECTORS.md` states "LinkedIn is not accessed". Judgment: confirm no spawn prompt, rung, or marker still routes a linkedin.com URL to any fetcher, and that any removal-shaped hunk carries the quoted instruction.
+Mechanical (`scripts/qa-mechanical.sh` Check 35f): no linkedin-mcp tool-name prefix and no guest-endpoint path in `agents/`, `skills/`, `references/`, `hooks/`, `.claude/`; intake Step 0.5 states a LinkedIn URL is "never fetched"; `CONNECTORS.md` states LinkedIn pages are never opened, fetched or scraped; every online-searching agent carries `mcp__linkedin-mcp` in `disallowedTools`. **One exception since 2026-12-29:** LinkedIn data returned by a connector the user named in `network_sources`, for people search only, off by default, with setup's LinkedIn notice shown first. JD lookup and sourcing never use it, and `research_connectors` never switches it on. Judgment: confirm the exception has not widened, confirm no spawn prompt, rung, or marker still routes a linkedin.com URL to any fetcher, and that any removal-shaped hunk carries the quoted instruction.
 
 ### Check 35e — Prioritization runs with zero human input (2026-10-14, per the user; second instance 2026-10-15)
 
@@ -1089,6 +1089,12 @@ Verify: `source-open-roles` and `role-prioritizer` declare no `tools:` allowlist
 ### Check 76 — Core Company Facts replaces Landscape's Company & Org section (2026-11-08, per the user)
 
 Verify: `coach-output.md` has the seven-line `Core Company Facts` slot and states the section is retired, with no `## Company & Org` heading left in the Landscape template; `coach-analysis.md`, intake Steps 0b/0.8/0.9a, `database/SKILL.md` and the CSV template all carry the property; coach-gates items 7, 16 and 17 exist and `agents/gatekeeper.md` lists items 15-17; `coach-research.md` has the company-facts source ladder and the category-and-buyer competitor rule with no country criterion. Removals need her quotes: "remove the section that appears at the end called Company & Org", "yes get rid of it" (country flag).
+
+### Check 77 — Network sources and connector-wide research (2026-12-29, per the user)
+
+Verify `references/connector-discovery.md` is the single home of the shared rules and that every agent that searches online cites it: career coach, intake, edit, prioritizer, sourcing, technical writer, freelance manager. Confirm: `network_sources` and `research_connectors` are optional, ship empty, and are never reported as missing; every relevant connector is called with no cost check; a rejection for credits, quota or an ended trial is not retried, never stops a run, never counts as "not found", never marks a role failed, and is named once in the run summary; agents never buy credits or upgrade; every `network_sources` entry is searched every time, duplicates merge, and no connection is stated that no source returned; confidence labels are per person, with no blanket `[LOW]`; the outreach map is still heading + table with five columns and at most three rows; the agents without a `tools:` allowlist carry an explicit read-only rule. The plugin itself must name no user's connectors, accounts or contacts (product names only as documentation examples).
+
+**Trace five scenarios:** (1) both keys missing → the run completes and no LinkedIn data tool is used; (2) two `network_sources` → both searched, duplicates merged with both sources kept; (3) one source disconnected → the run finishes and names it; (4) several connectors reject for lack of credits → the run completes, nothing is marked failed, each is named once; (5) `scripts/scan-personal-data.sh` finds nothing. Removals (the three `tools:` allowlists, the blanket `[LOW]` tag, the web-only outreach rule) must cite the user's 2026-12-29 request in the commit and changelog. Mechanized: scripts/qa-mechanical.sh (CHECK 77).
 
 ### Check 73 — Manifest version is bumped on every shipped build (2026-10-15)
 
