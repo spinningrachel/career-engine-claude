@@ -57,8 +57,12 @@ Run every item in order before returning output. The gatekeeper runs the same ch
 
 ## Tools section
 
-- [ ] If the Role Type is Specialist or Builder AND the JD mentions tools or platform proficiency: `## TOOLS` section is present with a relevant selection from `01-writing-rules.md` Section 8
-- [ ] If the Role Type is Leader or Scaler, OR the JD does not mention tools: `## TOOLS` section is absent
+- [ ] Read `cv_tools.mode` from `pipeline-preferences.json` (absent, empty, or unrecognized = `auto`). Brief: `## TOOLS` is absent in every mode
+- [ ] `auto`: if the Role Type is Specialist or Builder AND the JD mentions tools or platform proficiency, `## TOOLS` section is present with a relevant selection from `01-writing-rules.md` Section 8
+- [ ] `auto`: if the Role Type is Leader or Scaler, OR the JD does not mention tools, `## TOOLS` section is absent
+- [ ] `enabled`: `## TOOLS` is present (unless no tools are documented at all) and lists every JD-named tool she is documented as using (§8 → Tools, or a tool the background files record her as using)
+- [ ] `disabled`: `## TOOLS` section is absent
+- [ ] Every mode: no tool appears that is not documented in career-data
 
 ## Earlier
 
