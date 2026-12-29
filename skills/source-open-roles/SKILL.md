@@ -122,6 +122,8 @@ If the user specifies a mode keyword, apply it as an override on top of the tier
 
 `${CLAUDE_PLUGIN_ROOT}/references/job-sourcing-mcp-registry.md` holds the **Discovery** procedure and a suggestion list of free / no-login-for-search connectors. Gate 2 (`agents/source-open-roles.md`) discovers every connected job-search connector with `ToolSearch` — a connector does not need to be listed in the registry to be used, and this agent has no `tools:` allowlist, so a newly connected one works immediately (read-only tools only).
 
+**General connector rules: `${CLAUDE_PLUGIN_ROOT}/references/connector-discovery.md`.** Use every connector; a rejection for credits, quota or an ended trial is normal — no retry, skip it for the rest of the run, list it under `Not searched`.
+
 **Every discovered connector is a source in Step 2.** Per target title/variant, call its search tool with the user's resolved location / remote / time-range preferences (from the JSON, or inferred at Gate 1 when empty) and fetch details for promising hits. A connector's results carry the connector as their `Source` and feed the same dedup and scoring as every other source. Site Catalog rows below that a connector already covers (e.g. Indeed, startup.jobs) are searched through the connector and skip the scraping fallback; if the connector is unavailable *after Gate 2's pedantic access checks*, fall back to the scraping method shown.
 
 If no job connector is connected, the run header carries up to 3 suggestions from the registry list (non-blocking, never repeated mid-run).
@@ -130,7 +132,7 @@ If no job connector is connected, the run header carries up to 3 suggestions fro
 
 ### LinkedIn — not scraped (removed 2026-10-31)
 
-LinkedIn Jobs is not a source. LinkedIn's User Agreement (§8.2.2, §8.2.13) bars scrapers, bots and automated access, so no tool (`linkedin-mcp`, `WebFetch`, an extractor) is pointed at a linkedin.com page. Per the user: "Yes, plan the removal."
+LinkedIn Jobs is not a source. LinkedIn's User Agreement (§8.2.2, §8.2.13) bars scrapers, bots and automated access, so no tool (`linkedin-mcp`, `WebFetch`, an extractor) is pointed at a linkedin.com page. Per the user: "Yes, plan the removal." The `network_sources` exception (`connector-discovery.md` §4) covers people search only, so it never brings LinkedIn data into sourcing.
 
 **LinkedIn hiring posts via search only.** Recruiters and founders announce roles in posts. Run a `site:linkedin.com/posts "[title]" hiring` WebSearch per variant and read **only the search-result snippet** — never open the LinkedIn page. Treat a snippet as a lead (company, role, poster name if shown) and verify it against the company careers page before offering it for a database add. Skip this sub-source if the search returns nothing usable.
 
@@ -271,7 +273,7 @@ These surfaces list roles at funded/tracked companies not always indexed on gene
 
 | Site | Fetch method |
 |---|---|
-| Upwork | Requires `mcp__1cb44f76-c627-45b2-8050-35e78e7f15c8__upwork_search_freelancers`. **Note:** Upwork searches for freelancers, not job postings — results represent active demand for this skill type, not open positions. Surface as "Contract signals" in a separate section, not as ranked roles. |
+| Upwork | Requires a connected Upwork search tool — find it with `ToolSearch` (its name ends in `upwork_search_freelancers`). **Note:** Upwork searches for freelancers, not job postings — results represent active demand for this skill type, not open positions. Surface as "Contract signals" in a separate section, not as ranked roles. |
 | Fiverr | `WebSearch("site:fiverr.com [title] OR [skill-category]")` — surfaces active buyer demand (Fiverr Pro projects, service categories). **Note:** Like Upwork, Fiverr results represent demand signals, not open positions. Surface as "Contract signals" alongside Upwork results, not as ranked roles. |
 
 ---

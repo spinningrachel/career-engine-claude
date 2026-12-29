@@ -914,7 +914,24 @@ Confirm: "Phase 7 complete. Job-preferences rules are configured."
 
 ### Phase 7 — Job-search connectors (2026-11-03)
 
-Discover connected job-search connectors per `references/job-sourcing-mcp-registry.md` → Discovery (pedantic access checks apply — a failed call is not "no access"). If none is connected, show up to 3 free / no-login-for-search suggestions from that file's list, picked for the user's location and function, each with its connect command. One short message, never blocking, never repeated in this setup run. Connected connectors are used automatically by sourcing and by the JD lookup; no config is written for them. Job-search preferences (`target_titles`, `remote_preference`, etc.) stay optional — sourcing infers anything left empty.
+Discover connected job-search connectors per `references/job-sourcing-mcp-registry.md` → Discovery (pedantic access checks apply — a failed call is not "no access"). If none is connected, show up to 3 free / no-login-for-search suggestions from that file's list, picked for the user's location and function, each with its connect command. One short message, never blocking, never repeated in this setup run. Connected connectors are used automatically by sourcing and by the JD lookup; no config is written for them. Tell the user once: free plans and trials are fine, and a connector that runs out of credits is skipped and named in the run summary. Job-search preferences (`target_titles`, `remote_preference`, etc.) stay optional — sourcing infers anything left empty.
+
+### Phase 7 — Network and research connectors (2026-12-29)
+
+Optional, and asked even when the user skipped the rest of Phase 7. Two short questions; "skip" to either leaves the key as `[]`, and pipelines run normally.
+
+1. **Network:** "Do you have a connector that can search your own network, for finding hiring managers and people who could introduce you? Tell me which network each one covers and the connector's name as it appears in your Claude settings, in the order you want them searched." Write each as `{ "network": "...", "connector": "..." }` in `network_sources`. Every entry is searched every time. If left empty, any connected network-search tool is still used, except LinkedIn data tools.
+2. **Research:** "Any connectors you always want included when I research companies and markets? I also find and use other relevant ones automatically." Write the names in `research_connectors`.
+
+**LinkedIn notice — always show it before saving `network_sources`, in these words:**
+
+> "LinkedIn restricts automated access to its site and can limit or close accounts that use it. Some connectors resell data scraped from LinkedIn. The plugin never opens LinkedIn pages and does not use LinkedIn data by default. If you list a connector here that returns LinkedIn data, you are choosing to use it, and it will be used only to find people. Do you want to include it?"
+
+Save a connector that returns LinkedIn data only after a clear yes. If you can't tell whether one does, say so and ask. Never add an entry the user did not name.
+
+**Permissions:** if the user wants unattended runs, offer to list the search and read tools of the connectors they named, to add to the `allow` list in their own `~/.claude/settings.json`. Search and read tools only.
+
+Write both keys to `career-data` → `references/pipeline-preferences.json`, never to a plugin file.
 
 ---
 

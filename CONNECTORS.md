@@ -23,6 +23,8 @@ Do not hardcode the full absolute path (e.g., `/Users/.../local-agent-mode-sessi
 | Job search | Indeed, Dice, ZipRecruiter | Yes | — |
 | Document conversion | pandoc (CLI tool) | n/a — not an MCP server | — |
 | Job-search connectors | Any (see registry list) | No (user-installed) | WebSearch / WebFetch (default fallback) |
+| Network search | Any you connect or name in `network_sources` | No (user-installed) | Public web research (always runs as well) |
+| Research (company data, news, reviews, web) | Any you connect or name in `research_connectors` | No (user-installed) | WebSearch / WebFetch (always run as well) |
 
 ### Job-search connectors — Optional, any connector works
 
@@ -35,9 +37,20 @@ Example install:
 claude mcp add --transport http startup-jobs https://api.startup.jobs/mcp
 ```
 
-### LinkedIn — not accessed
+### Network and research connectors — Optional
 
-LinkedIn is not accessed by this plugin: no MCP, no fetching of linkedin.com pages, no guest endpoint. LinkedIn's [User Agreement](https://www.linkedin.com/legal/user-agreement) (§8.2.2, §8.2.13) bars scrapers, bots and automated access, and its [prohibited-software page](https://www.linkedin.com/help/linkedin/answer/a1341387) warns that accounts using such tools can be restricted or shut down. A LinkedIn job link in your tracker is read as text only; the role is found through the company's careers page, job-board mirrors and search. If no public copy exists, `JD Fetch Status` is `LinkedIn-blocked`. Research contacts are built from web sources and marked `[LOW]`; connect with them on LinkedIn yourself.
+Every agent that searches online finds your connected connectors by what they do and uses them alongside web search. Newly connected ones work without a plugin change, including connectors that hold many other tools inside them. All use is read-only: agents never message, connect, post or apply.
+
+Two optional lists in `pipeline-preferences.json` (set them in setup Phase 7):
+
+- `network_sources` — where your own network can be searched for hiring managers, advocates and introductions. Every entry is searched every time, duplicates are merged, and each person shows the source and any connection path it returned.
+- `research_connectors` — connectors to include in all online research.
+
+**Free plans and trials are fine.** Agents try every relevant connector. If one is out of credits, it is skipped and named once in the run summary, and the run continues. Agents never buy credits or upgrade a plan.
+
+### LinkedIn — off by default
+
+LinkedIn pages are never opened, fetched or scraped by this plugin: no `linkedin-mcp`, no fetching of linkedin.com pages, no guest endpoint. LinkedIn data tools are not used either, with one exception: a connector you name in `network_sources` may return LinkedIn data, for finding people only. Before you add one, know that LinkedIn restricts automated access and that some connectors resell scraped data. LinkedIn's [User Agreement](https://www.linkedin.com/legal/user-agreement) (§8.2.2, §8.2.13) bars scrapers, bots and automated access, and its [prohibited-software page](https://www.linkedin.com/help/linkedin/answer/a1341387) warns that accounts using such tools can be restricted or shut down. A LinkedIn job link in your tracker is read as text only; the role is found through the company's careers page, job-board mirrors and search. If no public copy exists, `JD Fetch Status` is `LinkedIn-blocked`. Outreach contacts come from your network sources and public web research, each with a confidence label based on what a source confirmed; connect with them yourself.
 
 **If you installed `linkedin-mcp` earlier:** the plugin no longer calls it. You can uninstall it and delete its saved login/profile folder.
 

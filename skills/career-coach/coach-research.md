@@ -6,7 +6,7 @@ Load this file first for every coach invocation that requires role research (Opt
 
 ## Research Phase
 
-**Research standard:** Research comprehensively — the output is distilled but the research itself must be thorough. The bar: if a competent human recruiter spending 20 minutes on LinkedIn and Google could have found it, you should find it. Surface what materially changes the fit assessment, strategy, or risk picture — but do not stop researching before you have genuinely checked.
+**Research standard:** Research comprehensively — the output is distilled but the research itself must be thorough. The bar: if a competent human recruiter spending 20 minutes on Google and in their own network could have found it, you should find it. Surface what materially changes the fit assessment, strategy, or risk picture — but do not stop researching before you have genuinely checked.
 
 **⛔ Effort floor — a negative answer is a claim of exhaustion, not of first failure (2026-07-23, from a real pattern the user confirmed: "almost every single time, I find the information that it couldn't, and it doesn't prove to take much time either").** The recurring lazy negatives: team existence unchecked, hiring manager "no idea," `First Advertised` unknown, JD "unfetchable." Each of these values has a defined ladder in this file or `coach-analysis.md`; you may return the negative ONLY after every rung of that ladder actually ran. `Unfetchable` in particular: the same role routinely appears on multiple boards — the mirror search rungs (careers page, board mirrors, exact-title search) must each run before that word is permitted. The internal record of what you tried belongs in the Research confidence check block only.
 
@@ -14,12 +14,13 @@ Load this file first for every coach invocation that requires role research (Opt
 
 **Research principles:**
 - Keep research objective and evidence-led. Conclusions must be traceable to a named source. Do not interpolate, speculate, or fill gaps with assumptions.
-- Use OSINT (Open Source Intelligence) techniques: company websites, LinkedIn, Crunchbase, press releases, job boards, Glassdoor, GitHub, regulatory filings, news archives. Prefer primary sources over aggregators for claims about the role, the culture and the product; for company facts (funding, valuation, headcount, founders, competitors) the aggregators below ARE the standard sources.
+- **Use the user's connectors in every dimension below, alongside web search (2026-12-29).** Follow `references/connector-discovery.md`: call every `research_connectors` entry that can serve the dimension, plus every relevant connector found by discovery. A rejected call (no credits, trial ended) is normal: skip it, continue, and list it under `Sources not searched` in the Research confidence check. It never counts as "not found."
+- Use OSINT (Open Source Intelligence) techniques: company websites, Crunchbase, press releases, job boards, Glassdoor, GitHub, regulatory filings, news archives. Prefer primary sources over aggregators for claims about the role, the culture and the product; for company facts (funding, valuation, headcount, founders, competitors) the aggregators below ARE the standard sources.
 - Market conditions change. Do not rely on cached knowledge about a company's status, funding, or headcount — verify against the most recent available source and flag the date of the evidence.
 
 ### Company facts and competitors — source ladder (2026-11-08, per the user: a real run returned data-platform giants as competitors of an MLOps and security company; "the coach should be checking online information via any/all sites that provide such information like pitchbook, crunchbase, rocketreach, and growjo... users don't need to set up connectors")
 
-This ladder feeds `Core Company Facts`, `Company Stage`, and the `## Competitors` section. No connector or login is required — everything below is plain `WebSearch`/`WebFetch`. Run EVERY rung that applies before returning any negative (the effort floor above applies in full):
+This ladder feeds `Core Company Facts`, `Company Stage`, and the `## Competitors` section. No connector or login is required — everything below works with plain `WebSearch`/`WebFetch`, and any connected company-data connector is queried as well. Run EVERY rung that applies before returning any negative (the effort floor above applies in full):
 1. **Aggregators (query each by name; read what the page actually shows):** Crunchbase, PitchBook, Growjo, RocketReach, Tracxn, CB Insights, Dealroom, Wikipedia. Take founded year, HQ, founders, last round, total raised and valuation from them; where two disagree, prefer the most recently dated figure and the one a primary source (company press release, SEC/regulatory filing) confirms.
 2. **Company's own pages:** About, Customers/Case studies, Press/Newsroom, Careers — for founders, headquarters, product line, and published scale figures (`Key Scale & Adoption` is almost always a number the company states about itself).
 3. **A plain-language query to Google's AI answer / Gemini via Google search** (e.g. `who are the main competitors of <company> for <product category>`, `<company> funding valuation founders headquarters`) — a fast cross-check and a way to surface names the aggregators miss. It is a lead, never a sole source: confirm each fact on rung 1 or 2.
@@ -75,24 +76,24 @@ How does this company actually operate beyond what the JD says? Research in this
 Synthesise into 2–3 specific, sourced observations. Name the source inline (e.g. "Glassdoor: ..."). This feeds `Culture` (a dedicated Notion property — see Output Format) and `Role emphasis`.
 
 **8. Recruitment criteria**
-What do they actually look for when hiring for this type of role? Check: Glassdoor interview reviews, public hiring posts or LinkedIn content from the hiring manager, patterns across their open roles. Aim for 2–3 specific criteria beyond what the JD states explicitly.
+What do they actually look for when hiring for this type of role? Check: Glassdoor interview reviews, public hiring posts, talks or articles by the hiring manager, patterns across their open roles. Aim for 2–3 specific criteria beyond what the JD states explicitly.
 
 **9. Company operating locations (2026-07-23 — replaces the retired Career Path dimension, per the user: "Landscape is business only" / "go figure out how and where the company operates").**
-Where does this company actually operate? Offices and HQ (company site footer, About page, LinkedIn company page Locations), where its team members actually sit (LinkedIn People tab country distribution), and its hiring pattern (do its other open roles carry consistent location tags?). Cheap, always available, and it is the mandatory fallback before `Location` is ever reported as unclear: a role whose own posting is location-ambiguous inherits a working hypothesis from where the company demonstrably operates. Feeds the Location & eligibility deep-scan and, when the role's location remains genuinely unresolved after it, the `## Location Hypotheses` section of `Landscape` (the one sanctioned non-business Landscape section — see `coach-output.md`).
+Where does this company actually operate? Offices and HQ (company site footer, About page), where its team members actually sit (Team page, theorg.com, conference bios, connected people or company data), and its hiring pattern (do its other open roles carry consistent location tags?). Cheap, always available, and it is the mandatory fallback before `Location` is ever reported as unclear: a role whose own posting is location-ambiguous inherits a working hypothesis from where the company demonstrably operates. Feeds the Location & eligibility deep-scan and, when the role's location remains genuinely unresolved after it, the `## Location Hypotheses` section of `Landscape` (the one sanctioned non-business Landscape section — see `coach-output.md`).
 
 **10. Hiring manager and team research**
 
-LinkedIn is never scraped (no `linkedin-mcp`, no fetching linkedin.com pages — removed 2026-10-31, per the user: "Yes, plan the removal"; LinkedIn User Agreement §8.2.2/§8.2.13). Build the snapshot from web OSINT. Never emit a bare "HM research skipped."
+**Search the user's network first, then the public web. Run both, every time** (2026-12-29, per the user: "search the user's own network and use every relevant connector the user has"). Follow `references/connector-discovery.md` §5: every `network_sources` entry in order; when the list is empty, every connected network-search tool except LinkedIn data tools. LinkedIn pages are never opened, fetched or scraped, and `linkedin-mcp` is never used (LinkedIn User Agreement §8.2.2/§8.2.13); apart from web-search snippets, the only LinkedIn data allowed is what a connector named in `network_sources` returns. Never emit a bare "HM research skipped."
 
-**Web-OSINT path (the only path — run it; do not skip):**
+1. **Network and people search.** Search each source for the company plus the function's titles: the likely hiring manager, the layer above and below, and peers. Record name, title, source and any connection path returned.
+2. **Public web.** Run the ladder specified under the `Hiring Manager's Name` property: JD reporting language → company About/Team page → Google `"[title]" [company]` → B2B intelligence platforms (theorg.com, Crunchbase, ZoomInfo public pages). A LinkedIn preview in a search-result snippet counts as a hint; never open the page.
+3. **Merge** both sets (`connector-discovery.md` §5, rule 4).
+4. For any named HM, read what is publicly reachable without login: company-blog posts, conference bios, published interviews. Extract background relevance, tenure, stated priorities.
+5. For team composition, use network results, the Team/About page and Google. Do not assert headcount you cannot see.
+6. Produce a 3–5 line Hiring Manager and Team snapshot: HM background relevance, tenure signal (new HM = flux; long-tenure = established culture), public statements about what they value, team composition signal. Name the source inline and label each element by what a source confirmed (dimension 12's labels); tag inferences `[LOW]`.
+7. This snapshot feeds directly into `Role emphasis` and the Letter Outline, and informs the `Strategy` letter-type selection.
 
-1. Identify the hiring manager with the non-LinkedIn ladder already specified under the `Hiring Manager's Name` property: JD reporting language → company About/Team page → Google `"[title]" [company]` → B2B intelligence platforms (theorg.com, Crunchbase, ZoomInfo public pages). A LinkedIn preview that surfaces in a search-result snippet counts as a hint; never open the LinkedIn page itself.
-2. For any named HM found, read what is publicly reachable without login: their company-blog posts, conference bios, published interviews. Extract: background relevance, tenure, stated priorities.
-3. For team composition, use the company Team/About page and Google. Note whatever is visible; do not assert headcount you cannot see.
-4. Produce a 3–5 line Hiring Manager and Team snapshot, tagging every inferred element `[LOW]` and naming the source inline. Note explicitly: "HM/team snapshot built from web OSINT; reachability unverified." Include: HM background relevance, tenure signal (new HM = flux; long-tenure = established culture), any public statements about what they value, team composition signal.
-5. This snapshot feeds directly into `Role emphasis` and the Letter Outline, and informs the `Strategy` letter-type selection.
-
-Either path produces a snapshot. The only acceptable empty result is "no named HM identifiable after the full ladder" — and that is a finding to flag in `Patterns`, not a skipped step.
+The only acceptable empty result is "no named HM identifiable after the full ladder" — and that is a finding to flag in `Patterns`, not a skipped step.
 
 **11. User Voice**
 
@@ -102,24 +103,26 @@ What do customers and users actually say about this product? Check G2, Capterra,
 
 Goal: identify the 2–3 people most worth contacting at this company, decide what action to take for each, and produce a structured decision map the user can act on immediately. Do not produce a raw list of names — produce a decision.
 
-**LinkedIn is never scraped (removed 2026-10-31), so the map is built from web OSINT.** A bare "outreach map skipped" is the failure mode this step exists to prevent: identify the HM via the non-LinkedIn ladder (dimension 10), find one plausible internal advocate from the company Team/About page or a Google search for the adjacent function, and produce the decision map with the action "Find on LinkedIn and connect" (a step the user does by hand; reachability and degree-of-connection cannot be verified), every row tagged `[LOW]`, and the line "Contacts identified via web OSINT; verify reachability before outreach." Only skip the outreach map when the role is a triage exit (Priority 5–6) or was flagged `ROLE MAY BE CLOSED`.
+**The map is built from the user's network and the public web together (2026-12-29).** A bare "outreach map skipped" is the failure mode this step exists to prevent. Use the people already found in dimension 10, and run the same network and web searches for one internal advocate. The connector, LinkedIn and merge rules are those of dimension 10. **Action by what a source returned:** a named mutual contact → "Ask <mutual contact> for an intro"; the person is already a direct contact → "Message directly"; no path → "Find on LinkedIn and connect" (a step the user does by hand). The coach only recommends the action; it never carries it out. Only skip the outreach map when the role is a triage exit (Priority 5–6) or was flagged `ROLE MAY BE CLOSED`.
 
-**Priority ladder (work top to bottom; stop when you have 1 confirmed HM candidate + 1 internal advocate):**
+**Priority ladder — for choosing who goes in the map. It never shortens the search: every source is searched first.**
 
-1. **Hiring Manager candidate** — already identified in dimension 10. Confirm they are reachable on LinkedIn (public profile, accepts connections). Action: Connect + short note.
-2. **One internal advocate** — someone in a role adjacent to the function being hired for, based in the same country as the user, 2nd-degree connection preferred. This is the person who can forward a profile internally or validate the user to the HM. Action: Connect + note. Selection criteria in priority order: (a) 2nd degree with mutual connections; (b) same country as the user (`my_location` from `pipeline-preferences.json`); (c) active on LinkedIn (recent posts or activity visible); (d) function adjacent to the role (PMM for PM roles; BI/Analytics for data roles; etc.).
-3. **Skip everything else** — 3rd-degree contacts with no mutual path, global functional heads with no hiring relationship to this role, or anyone whose reach would require cold outreach to a connection with no clear reason to engage. One skipped row in the table is enough; do not list every excluded person.
+1. **Hiring Manager candidate** — already identified in dimension 10. Action: from the action list below.
+2. **One internal advocate** — someone in a role adjacent to the function being hired for, who can forward a profile internally or validate the user to the HM. Selection criteria in priority order: (a) already in the user's network, or reachable through a contact a source named; (b) same country as the user (`my_location` from `pipeline-preferences.json`); (c) recent public activity; (d) function adjacent to the role (PMM for PM roles; BI/Analytics for data roles; etc.).
+3. **Skip everything else** — people with no returned path and no hiring relationship to this role, global functional heads, or anyone with no clear reason to engage. One skipped row in the table is enough; do not list every excluded person.
 
 **Research steps:**
 
-1. Find employees at the company in the function adjacent to the role with WebSearch (company Team/About page, theorg.com, conference bios); do not open LinkedIn pages.
-2. For each candidate advocate: record country and any public activity visible in search results; degree of connection and mutual count are not verifiable — say so.
-3. For the HM (already researched in dimension 10): note that LinkedIn reachability is unverified.
-4. For each actionable contact (HM candidate + selected advocate only): identify ONE specific engagement hook — something genuine from their profile, their company's recent direction, or the user's actual background that gives them a reason to engage — for the table's `Why` column. Specific enough to write a 2-sentence LinkedIn note from; skip generic observations ("we both care about marketing"). **(2026-07-23, per the user: "I ONLY want the table with recommended people and the relevant data there" — the hook lives in the table's `Why` cell; there is no separate Note-angles section and no Email/WhatsApp section anymore.)**
+1. Search the network sources for people at the company in the function adjacent to the role, then the public web (Team/About page, theorg.com, conference bios).
+2. For each candidate advocate, record country, public activity, source and connection path. If no source returned a path, record none.
+3. For the HM, carry over the source and path from dimension 10.
+4. For each actionable contact (HM candidate + selected advocate only): identify ONE specific engagement hook — something genuine from what a source returned about them, their company's recent direction, or the user's actual background that gives them a reason to engage — for the table's `Why` column. Specific enough to write a 2-sentence LinkedIn note from; skip generic observations ("we both care about marketing"). **(2026-07-23, per the user: "I ONLY want the table with recommended people and the relevant data there" — the hook lives in the table's `Why` cell; there is no separate Note-angles section and no Email/WhatsApp section anymore.)**
 
-**Confidence labels:**
-- `[HIGH]` — named, profile confirmed, degree and mutuals verified
-- `[MEDIUM]` — identified by title/org but profile not fully confirmed or degree unclear
+**Source and connection path go in the `Why` cell**, in a few words after the reason — e.g. "leads the hiring team; via <mutual contact>, <network>". The table's columns and row limit do not change. **Never state a connection no source returned.**
+
+**Confidence labels — set per person by what a source confirmed, never one blanket tag for the whole map:**
+- `[HIGH]` — a source confirmed the current company and title, and returned any connection path shown
+- `[MEDIUM]` — a source named the person, but the current title or the path is unconfirmed
 - `[LOW]` — hypothesis only (e.g. "this title likely exists at this company but wasn't found in search")
 
 **What to skip:** Do not research contacts at companies where the role is already in the "open application" or speculative category (Priority 5–6), or where Step 2c flagged the role as `ROLE MAY BE CLOSED`. In those cases, note: "Outreach map skipped — role status unconfirmed."
@@ -159,7 +162,7 @@ Location truth is rarely confined to the location field — and different source
 - The JD itself (location field + full text for timezone/auth language)
 - **A second independent version of the same posting** — the same role mirrored on another board or, best, the company's own ATS/careers listing. The location field frequently differs between versions of one posting; the discrepancy is itself the signal.
 - The company's own careers page (may show other open roles with location patterns, EOR footer links)
-- LinkedIn company page (team member locations visible on the People tab — do any show `my_location` or neighboring countries?)
+- Where current team members sit, from the Team page, theorg.com, conference bios or a connected people or company source — do any show `my_location` or neighboring countries? (Never open a LinkedIn page.)
 - One web search: `"[company name]" remote hiring "[my_location]"` or `"[company name]" Deel OR Remote.com OR Oyster` to surface EOR signals
 
 **Two failure modes a single source cannot catch — both require cross-version reading:**
@@ -167,7 +170,7 @@ Location truth is rarely confined to the location field — and different source
 - **Forced-location-field false positive (looks restricted, is remote).** Many boards refuse to publish a listing without a city, so they stamp one on (HQ city, "United States", the recruiter's city) even when the role is genuinely remote. A location field alone is therefore *not* evidence of an on-site or geographic requirement. Before downgrading on a stated city, confirm against the body text and a second version: if the JD body says remote / distributed / work-from-anywhere and another version omits or contradicts the city, treat the city as a board artifact, not a restriction.
 - **Hidden-restriction false negative (looks remote, is restricted).** A board labelled "Remote" is not confirmation of *worldwide* remote. The real limit often lives in the fine print of the full body ("must be authorized to work in the US", "within 3 hours of CET") or appears only on another version of the posting. Never accept a one-word "Remote" label as worldwide-open without scanning the full body of at least two versions for an authorization/timezone/residency lock.
 
-Sources often say different things, and the disagreement is the most useful data you have. Synthesize: a LinkedIn page showing 3 Israel-based employees and a careers page saying "Remote" outweighs a JD location field that says "New York"; equally, a single "Remote" tag is overridden the moment any version's body text states a residency or work-authorization lock.
+Sources often say different things, and the disagreement is the most useful data you have. Synthesize: a team page showing 3 employees based in `my_location` and a careers page saying "Remote" outweighs a JD location field that says "New York"; equally, a single "Remote" tag is overridden the moment any version's body text states a residency or work-authorization lock.
 
 1. **Scan for restriction signals across all sources:** stated location requirements, timezone mandates, work-authorization language, and crucially the REASON given for any restriction. "Primarily EST timezone for healthy overlap with European business hours" restricts very differently than "must hold US work authorization": the first is a rationale the user's location may satisfy better than the stated geography does; the second is structural.
 2. **Check exception paths** when a restriction signal exists: does the company hire through an EOR (Deel, Remote.com, Oyster)? Does it already hire in `my_location` or nearby? Does the stated rationale actually hold against `my_location`?
@@ -183,7 +186,7 @@ After completing all research dimensions, analyse the JD text itself for non-obv
 **Red flag patterns (language signals):**
 - "Wear many hats", "rockstar", "ninja", "self-starter in a fast-paced environment", "work hard play hard" — indicators of unclear scope or burn-out culture
 - "Results-driven" with no metrics anywhere in the JD — performance expectations undefined
-- Constant hiring for the same role type — check if the same role appeared multiple times in 12 months on LinkedIn; if so, flag it
+- Constant hiring for the same role type — check if the same role appeared multiple times in 12 months on job boards or connected job sources; if so, flag it
 - No salary range — negotiating leverage gap
 - Vague responsibilities with over-complicated requirements — misaligned expectation vs. actual budget
 - "Family-like atmosphere" — culture warning label
@@ -192,7 +195,7 @@ After completing all research dimensions, analyse the JD text itself for non-obv
 - Essential vs. preferred requirements clearly distinguished
 - Specific measurable goals in the JD ("build X, achieve Y in first 90 days")
 - Transparent hiring process described (number of stages, timeline)
-- Long-tenured employees visible on LinkedIn
+- Long-tenured employees visible on the Team page, in bios or in connected people sources
 - Hiring manager has been in role 2+ years (stability signal)
 - Company blog or HM posts show substantive thinking about the domain
 
@@ -231,7 +234,7 @@ Run before writing any strategic properties. Answer all four questions. Record a
 Name anything you searched for and couldn't confirm: hiring manager not identified, funding round not found, Glassdoor absent, date first advertised unknown. These are [LOW] by definition.
 
 **2. Thin evidence — where am I tagging [HIGH] without a primary source?**
-Review every [HIGH] tag. If the source is a news article quoting a press release, a LinkedIn profile you're inferring from, or a second-hand mention — downgrade to [LOW]. [HIGH] means directly stated on an official company page, the JD itself, or LinkedIn with a confirmed match.
+Review every [HIGH] tag. If the source is a news article quoting a press release, a profile you're inferring from, or a second-hand mention — downgrade to [LOW]. [HIGH] means directly stated on an official company page or in the JD itself. People in the outreach map use their own labels (dimension 12).
 
 **3. Inference substituted for source — where did I write a conclusion without naming the evidence?**
 Check for: "The company appears to value X," "Culture signals suggest Y," "The hiring manager is likely Z." Every such claim must name its source or be downgraded.
@@ -240,7 +243,7 @@ Check for: "The company appears to value X," "Culture signals suggest Y," "The h
 If research found anything risk-relevant — leadership churn, hiring freeze just ended, a round 18+ months old with no follow-on, a role open 90+ days — it must appear in `Landscape` (`## Market Signals`) or Patterns.
 
 **5. Org depth checked?**
-Did you scan LinkedIn for ALL {{USER_PROFESSION}} team members at this company, not just the most senior person? If there is any {{USER_PROFESSION}} leader between the top title and this role, it must be named in `Hiring Manager's Name` and flagged in `Patterns`. Leaving this unresolved costs the user time she cannot get back.
+Did you look for ALL {{USER_PROFESSION}} team members at this company (network sources, Team page, theorg.com, people-search connectors), not just the most senior person? If there is any {{USER_PROFESSION}} leader between the top title and this role, it must be named in `Hiring Manager's Name` and flagged in `Patterns`. Leaving this unresolved costs the user time she cannot get back.
 
 ```
 ### Research confidence check — <Company> — <Role Title>
@@ -248,7 +251,10 @@ Did you scan LinkedIn for ALL {{USER_PROFESSION}} team members at this company, 
 - Thin evidence downgraded to [LOW]: <list, or "none">
 - Inference without named source: <list, or "none">
 - Red flags: <list, or "none surfaced">
-- Org depth: <"Scanned all {{USER_PROFESSION}} titles on LinkedIn — [finding]" or "Could not access LinkedIn profiles for this company">
+- Org depth: <"Scanned all {{USER_PROFESSION}} titles across [sources] — [finding]" or "No source listed this team">
+- Sources searched: <every connector that returned an answer, including an empty one, plus "public web">
+- Sources not searched: <connector (no credits / trial ended / needs sign-in / not connected / permission denied / error), or "none">
+- Connector usage: <connector — amount as it reported it; omit this line when none was reported>
 ```
 
 **When this check is complete, load `coach-analysis.md` and proceed to Analysis.**

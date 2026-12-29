@@ -74,7 +74,7 @@ Return findings in this exact structure for every role received.
 - **Location:** <verbatim from posting, e.g. "Tel Aviv, Israel / Hybrid" | Remote | Unknown> — the role's stated location. `Unknown` is permitted only after the dimension-9 operating-footprint fallback ran; when `Unknown`, `Landscape` must carry a `## Location Hypotheses` section (see below).
 - **Date first advertised:** <date | estimated range | Unknown> [HIGH/LOW]
 - **Remote compatibility:** <value>
-- **Hiring Manager's Name:** <name + title | hypothesis | Not identifiable> [HIGH/LOW]
+- **Hiring Manager's Name:** <name + title | hypothesis | Not identifiable> [HIGH/MEDIUM/LOW]
 - **Person who Advertised Role (if not Hiring Manager):** <value> [HIGH/LOW]
 - **Hiring manager's role:** <title + sentence> [HIGH/LOW]
 - **Manager role confirmed:** <Yes | No; this is only a hypothesis>
@@ -120,15 +120,15 @@ Return findings in this exact structure for every role received.
 
 ### Outreach map format
 
-Included for every role that completes full research (Priority 1–4). LinkedIn is never scraped, so the map is built from the web-OSINT fallback (research dimension 12) with the action "Find on LinkedIn and connect," every row tagged `[LOW]`, and the unverified-reachability note. Omit the map only when the role was a triage exit (Priority 5–6) or was flagged `ROLE MAY BE CLOSED`.
+Included for every role that completes full research (Priority 1–4). The map is built from the user's network sources and public web research together (research dimension 12). Each row carries its own confidence label, based on what a source confirmed. The source and any connection path go in the `Why` cell; never state a connection no source returned. Pick the action by what a source returned (dimension 12): with no returned path it is "Find on LinkedIn and connect" (done by hand — LinkedIn pages are never opened). Omit the map only when the role was a triage exit (Priority 5–6) or was flagged `ROLE MAY BE CLOSED`.
 
 ```
 ## Outreach — <Company>
 
 | Person | Action | Why | Channel | Confidence |
 |---|---|---|---|---|
-| <Name, Title> | Connect + short note | <1 sentence: role relationship + one specific engagement hook> | LinkedIn | [HIGH/MEDIUM/LOW] |
-| <Name, Title> | Connect + note | <1 sentence: advocate rationale + hook> | LinkedIn | [HIGH/MEDIUM/LOW] |
+| <Name, Title> | <Ask [mutual contact] for an intro / Message directly / Find on LinkedIn and connect> | <1 sentence: role relationship + one specific engagement hook + source and path if returned> | <network the path came from, or LinkedIn> | [HIGH/MEDIUM/LOW] |
+| <Name, Title> | <same options> | <1 sentence: advocate rationale + hook + source and path if returned> | <same> | [HIGH/MEDIUM/LOW] |
 | <Name, Title> | Skip | <1 sentence: why not worth pursuing> | — | — |
 ```
 
