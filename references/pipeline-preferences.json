@@ -30,6 +30,10 @@
     "description": "Which CV format to produce. 'Detailed' (default) = the existing full CV. 'Brief' = the one-page two-column condensed CV. 'Variant' = read the per-role 'CV Type' field from your configured database backend instead (values 'Detailed'/'Brief') — defaults to Detailed if that field is empty for a role; under Variant the career coach recommends a value at intake and fills the field only when empty (your own value always wins). The 'CV Type' database field is a fixed name — setup instructs you to add it directly. brief_has_photo ('yes'/'no', optional) tells cv-writer whether your Brief template has a photo — leave blank to assume no photo. market_norms (optional free text) = YOUR OWN CV-format norms per market, e.g. 'Israeli tech: Brief unless C-suite; US roles: Detailed' — when present, it is the authoritative first source for the coach's CV Type recommendation.",
     "market_norms": ""
   },
+  "cv_tools": {
+    "mode": "auto",
+    "description": "OPTIONAL. Whether your Detailed CV carries a ## TOOLS section. 'auto' (default, also when absent or empty) = the plugin decides from Role Type and the JD, as before. 'enabled' = always include ## TOOLS, and every tool the JD names that you have documented (01-writing-rules.md Section 8 Tools, or your background files) must appear in it; the gatekeeper fails the CV otherwise. 'disabled' = never include ## TOOLS. No mode ever adds a tool you have not documented. Brief CVs never have a ## TOOLS section."
+  },
   "cv_footer": {
     "inject": true,
     "description": "Whether the user wants to inject their Education and Languages as part of the workflow. If not, the user needs to inject themselves after the workflow ends."

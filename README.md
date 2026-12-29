@@ -85,6 +85,11 @@ Everything beyond this quick start lives in the **[Wiki](https://github.com/spin
 
 ## Changelog
 
+### 2026-12-11 — CV tools preference
+
+**New features**
+- **`cv_tools.mode` CV preference (issue #26)** — a new optional `pipeline-preferences.json` key decides whether a Detailed CV carries a `## TOOLS` section. `auto` (the default, also when the key is absent) keeps the existing Role Type/JD heuristic exactly; `enabled` always includes the section, and every tool the JD names that you have documented must appear in it (the gatekeeper's CV Check Gate 0 fails the CV otherwise); `disabled` never includes it, and tool-name keywords are then excluded from Gate 0's coverage thresholds so they can't deadlock a revision loop. No mode ever adds an undocumented tool, Brief CVs still never have a Tools section, and the no-tool-names-in-bullets ban is unchanged. Setup asks the question once.
+
 ### 2026-12-10 — Cover letters: argument, not CV tour
 
 **Improvements**

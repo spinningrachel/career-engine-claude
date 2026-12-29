@@ -656,6 +656,8 @@ Write to the career-data config (`pipeline-preferences.json` → `cv_type`):
 
 **If the user chose `Variant`:** ask, optionally, one time: "Do you have your own rules of thumb for when a market or role type gets the short vs. the full CV? (e.g. 'Israeli tech: Brief unless C-suite; US roles: Detailed') — free text, skip if not." Write the answer to `cv_type.market_norms` (empty string if skipped). When populated, this is the authoritative first source for the coach's per-role CV Type recommendation (`coach-analysis.md` → CV Type judgment principle, rule 1) — her own market knowledge, never a plugin-shipped table.
 
+**CV tools section (`cv_tools.mode`, optional, 2026-12-06).** Ask once: "Should your CV list the tools and software you use? Options: let the pipeline decide per role from the role type and the job description (the default), always include a Tools section (every tool the job description names that you've documented is then required), or never include one." Write `cv_tools.mode` as `auto` (default, also if she skips), `enabled`, or `disabled`. Applies to Detailed CVs only; Brief never has a Tools section. If she chose `enabled` and `01-writing-rules.md` §8 → Tools is still blank, tell her that section is where the pipeline finds her tools, since no tool she hasn't documented is ever added.
+
 **If `Variant` was chosen:** the per-role `CV Type` field must exist on whichever job-tracking backend was set up above — see the addition to Option A/B/C's instructions in Phase 5 above (the Notion template needs it added manually; the Sheets/other-platform column list already includes it).
 
 ---
@@ -764,6 +766,9 @@ Write the answers into `target_titles` (array, priority order), `remote_preferen
     "cv_type": {
       "mode": "<Detailed | Brief | Variant>",
       "brief_has_photo": "<yes / no, or empty>"
+    },
+    "cv_tools": {
+      "mode": "<auto | enabled | disabled>"
     },
     "favorite_brands": [],
     "preferred_job_sites": [],
